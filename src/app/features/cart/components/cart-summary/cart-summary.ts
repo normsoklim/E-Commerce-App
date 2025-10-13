@@ -20,8 +20,13 @@ export class CartSummary {
      private route: Router
     ) {}
   get subtotal(): number {
-    return this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  }
+     // Ensure items is an array before calling reduce
+     if (!Array.isArray(this.items)) {
+       console.error('CartSummary items is not an array:', this.items);
+       return 0;
+     }
+     return this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+   }
 
   get total(): number {
     return this.subtotal; // optionally subtract discount if you have

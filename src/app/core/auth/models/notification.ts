@@ -4,4 +4,5 @@ export interface Notification {
   type: 'success' | 'error' | 'info' | 'warning';
   duration?: number;
   dismissible?: boolean;
+  timestamp?: Date;
 }

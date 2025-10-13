@@ -8,8 +8,7 @@ import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from "../../../../shared/pipes/currency-pipe";
 import { CartItem } from '../../../../core/auth/models/cart';
-
-declare var Swal : any ;
+import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-cart',
   imports: [CartSummary, NgIf, AsyncPipe, EmptyCartComponent, NgFor, RouterLink, CurrencyPipe, CartItems],
@@ -22,7 +21,7 @@ export class Cart {
   itemCount$!: Observable<number>;
   totalPrice$!: Observable<number>;
 
-  constructor(public cartService: CartService) {}
+  constructor(public cartService: CartService, private notificationService: NotificationService) {}
 
   ngOnInit(): void {
     // Observable of cart items
@@ -32,9 +31,16 @@ export class Cart {
     this.itemCount$ = this.cartService.getCartItemCount$();
 
     // Observable of total price
-    this.totalPrice$ = this.cartItems$.pipe(
-      map(items => items.reduce((sum, i) => sum + (i.price * i.quantity), 0))
-    );
+     this.totalPrice$ = this.cartItems$.pipe(
+       map(items => {
+         // Ensure items is an array before calling reduce
+         if (!Array.isArray(items)) {
+           console.error('cartItems$ emitted non-array value:', items);
+           return 0;
+         }
+         return items.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+       })
+     );
   }
 
   /** Handle quantity change emitted from CartItemComponent */
@@ -44,49 +50,26 @@ export class Cart {
 
   /** Handle remove item emitted from CartItemComponent */
   onRemove(itemId: string) {
-  Swal.fire({
-    title: "Are you sure?",
-    text: "You won't be able to revert this!",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonColor: "#3085d6",
-    cancelButtonColor: "#d33",
-    confirmButtonText: "Yes, delete it!"
-  }).then((result: { isConfirmed: boolean }) => {
-    if (result.isConfirmed) {
-      const element = document.getElementById(itemId);
+    // For now, just remove the item without confirmation since we're replacing Swal
+    const element = document.getElementById(itemId);
 
-      // Start fade-out animation if element exists
-      if (element) {
-        element.classList.add('fade-out');
+    // Start fade-out animation if element exists
+    if (element) {
+      element.classList.add('fade-out');
 
-        // Wait for animation to finish before updating the cart
-        setTimeout(() => {
-          this.cartService.removeFromCart(itemId); // remove from service
+      // Wait for animation to finish before updating the cart
+      setTimeout(() => {
+        this.cartService.removeFromCart(itemId); // remove from service
 
-          // Show success message
-          Swal.fire({
-            title: "Deleted!",
-            text: "The item has been removed from your cart.",
-            icon: "success",
-            timer: 1500,
-            showConfirmButton: false
-          });
-        }, 300); // match CSS fade-out duration
-      } else {
-        // fallback if element not found
-        this.cartService.removeFromCart(itemId);
-        Swal.fire({
-          title: "Deleted!",
-          text: "The item has been removed from your cart.",
-          icon: "success",
-          timer: 1500,
-          showConfirmButton: false
-        });
-      }
+        // Show success message
+        this.notificationService.showSuccess("The item has been removed from your cart.");
+      }, 300); // match CSS fade-out duration
+    } else {
+      // fallback if element not found
+      this.cartService.removeFromCart(itemId);
+      this.notificationService.showSuccess("The item has been removed from your cart.");
     }
-  });
-}
+  }
 
 
 }

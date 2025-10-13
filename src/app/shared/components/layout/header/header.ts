@@ -12,10 +12,11 @@ import { FormsModule } from '@angular/forms';
 import { DialogService } from '../../../dialogs/dialog-service';
 import { CartDialog } from '../../../dialogs/cart-dialog/cart-dialog';
 import { MatDialog } from '@angular/material/dialog';
+import { NotificationService } from '../../../../core/auth/services/notification';
 
 @Component({
   selector: 'app-header',
-  imports: [SearchBar,NgIf,RouterLink,FormsModule],
+  imports: [SearchBar, NgIf, RouterLink, FormsModule],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
@@ -36,7 +37,8 @@ export class Header implements OnInit, OnDestroy {
     private router: Router,
     private productService: ProductService,
     private dialogService: DialogService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private notificationService: NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -53,7 +55,33 @@ export class Header implements OnInit, OnDestroy {
     this.favoriteCount = this.wishlistService.getWishlistCount();
     this.cartCountSubscription = this.wishlistService.getWishlistCount$().subscribe(count => {
       this.favoriteCount = count;
-    })
+    });
+
+    // Test notification API connection
+    this.testNotificationAPI();
+  }
+
+  // Test the notification API connection
+  testNotificationAPI(): void {
+    // Only test notification API if user is authenticated
+    if (this.authService.isAuthenticated) {
+      this.notificationService.testNotificationConnection().subscribe({
+        next: (notifications) => {
+          console.log('Notification API connection successful:', notifications);
+          if (notifications.length > 0) {
+            this.notificationService.showInfo(`You have ${notifications.length} notifications`);
+          }
+        },
+        error: (error) => {
+          console.error('Notification API connection failed:', error);
+          // Only show error if it's not a 401 (unauthorized) or 403 (forbidden) error
+          // This prevents showing the error when a user is not logged in
+          if (error.status !== 401 && error.status !== 403) {
+            this.notificationService.showError('Notification service is not available');
+          }
+        }
+      });
+    }
   }
 
   ngOnDestroy(): void {

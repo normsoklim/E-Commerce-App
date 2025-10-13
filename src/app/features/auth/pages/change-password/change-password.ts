@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../core/auth/services/auth-service';
 import { NgClass, NgIf } from '@angular/common';
+import { NotificationService } from '../../../../core/auth/services/notification';
 
 @Component({
   selector: 'app-change-password',
-  imports: [NgClass,ReactiveFormsModule],
+  imports: [NgClass, ReactiveFormsModule, NgIf],
   templateUrl: './change-password.html',
   styleUrl: './change-password.css'
 })
@@ -18,7 +19,8 @@ export class ChangePassword {
 
   constructor(
     private formBuilder: FormBuilder,
-    private authService: AuthService
+    private authService: AuthService,
+    private notificationService: NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -60,15 +62,13 @@ export class ChangePassword {
           this.loading = false;
           this.success = true;
           this.changePasswordForm.reset();
-          
-          // Hide success message after 3 seconds
-          setTimeout(() => {
-            this.success = false;
-          }, 3000);
+          this.notificationService.showSuccess('Password changed successfully!');
         },
         error: (error) => {
           this.loading = false;
-          this.error = error.message || 'Failed to change password. Please try again.';
+          const errorMessage = error.message || 'Failed to change password. Please try again.';
+          this.error = errorMessage;
+          this.notificationService.showError(errorMessage);
           console.error('Change password error:', error);
         }
       });

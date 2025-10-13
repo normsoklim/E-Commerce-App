@@ -10,8 +10,8 @@ import { environment } from '../../../envirements/envirement';
   providedIn: 'root'
 })
 export class AuthService {
-  getToken() {
-    throw new Error('Method not implemented.');
+  getToken(): string | null {
+    return this.jwtToken;
   }
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
@@ -297,7 +297,9 @@ export class AuthService {
 
 
   changePassword(currentPassword: string, newPassword: string): Observable<void> {
-    return this.http.post<void>(`${environment.apiUrl}/users/change-password`, { currentPassword, newPassword })
+    const token = localStorage.getItem('jwtToken');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.http.post<void>(`${environment.apiUrl}/auth/change-password`, { currentPassword, newPassword }, { headers })
       .pipe(
         catchError(error => {
           console.error('Change password failed:', error);

@@ -10,8 +10,7 @@ import { NgFor, NgIf } from '@angular/common';
 import { AuthService } from '../../../../core/auth/services/auth-service';
 import { OrderService } from '../../../../core/auth/services/order-service';
 import { CurrencyPipe } from "../../../../shared/pipes/currency-pipe";
-
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 
 @Component({
   selector: 'app-checkout',
@@ -71,7 +70,8 @@ export class Checkout {
     private orderService: OrderService,
     private authService: AuthService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private notificationService: NotificationService
   ) {
     this.checkoutForm = this.createCheckoutForm();
   }
@@ -122,19 +122,9 @@ export class Checkout {
 
   checkAuthStatus(): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Authentication Required',
-        text: 'Please log in to proceed with checkout',
-        confirmButtonText: 'Login'
-      }).then((result: { isConfirmed: any; }) => {
-        if (result.isConfirmed) {
-          this.router.navigate(['/auth/login'], { 
-            queryParams: { returnUrl: '/checkout' } 
-          });
-        } else {
-          this.router.navigate(['/cart']);
-        }
+      this.notificationService.showWarning('Please log in to proceed with checkout');
+      this.router.navigate(['/auth/login'], {
+        queryParams: { returnUrl: '/checkout' }
       });
     }
   }
@@ -215,11 +205,7 @@ export class Checkout {
       const cardholderName = this.checkoutForm.get('cardholderName')?.value;
 
       if (!cardNumber || !expiryDate || !cvv || !cardholderName) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Missing Information',
-          text: 'Please fill in all credit card details'
-        });
+        this.notificationService.showError('Please fill in all credit card details');
         return;
       }
     }
@@ -262,11 +248,7 @@ export class Checkout {
 
   placeOrder(): void {
     if (!this.acceptTerms) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Terms Required',
-        text: 'Please accept the terms and conditions to place your order'
-      });
+      this.notificationService.showError('Please accept the terms and conditions to place your order');
       return;
     }
 
@@ -315,22 +297,8 @@ export class Checkout {
   const order = response.order;
   const paymentMethod = this.paymentMethod?.value;
 
-  Swal.fire({
-    icon: 'success',
-    title: 'Order Created!',
-    text: `Your order #${order._id} has been created successfully`,
-    confirmButtonText: 'Continue to Payment'
-  }).then((result: { isConfirmed: any; error: any; }) => {
-    if (result.isConfirmed) {
-      if (result.error) {
-        console.error('Error handling order success:', result.error);
-        return;
-      }
-      this.navigateToPayment(order, paymentMethod);
-    } else {
-      this.router.navigate(['/orders']);
-    }
-  });
+  this.notificationService.showSuccess(`Your order #${order._id} has been created successfully`);
+  this.navigateToPayment(order, paymentMethod);
 }
 
   private navigateToPayment(order: any, paymentMethod: string): void {
@@ -380,12 +348,7 @@ export class Checkout {
 
   private handleOrderError(errorMessage: string): void {
     this.error = errorMessage;
-    Swal.fire({
-      icon: 'error',
-      title: 'Order Failed',
-      text: errorMessage,
-      confirmButtonText: 'Try Again'
-    });
+    this.notificationService.showError(errorMessage);
   }
 
   private markFormGroupTouched(formGroup: FormGroup): void {

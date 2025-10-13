@@ -11,8 +11,8 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, BackgroundAnimation,MatDialogModule,
-    MatButtonModule],
+  imports: [RouterOutlet, Header, Footer, BackgroundAnimation, NotificationComponent, MatDialogModule,
+     MatButtonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

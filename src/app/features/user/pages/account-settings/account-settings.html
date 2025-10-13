@@ -28,8 +28,8 @@
                 [ngClass]="{ 'is-invalid': submitted && f['fullName'].errors }"
               >
             </div>
-            <div *ngIf="submitted && f.fullName.errors" class="invalid-feedback">
-              <div *ngIf="f.fullName.errors.required">Full name is required</div>
+            <div *ngIf="submitted && f['fullName'].errors" class="invalid-feedback">
+              <div *ngIf="f['fullName'].errors['required']">Full name is required</div>
             </div>
           </div>
           
@@ -50,9 +50,9 @@
                 [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
               >
             </div>
-            <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
-              <div *ngIf="f.email.errors.required">Email is required</div>
-              <div *ngIf="f.email.errors.email">Please enter a valid email address</div>
+            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+              <div *ngIf="f['email'].errors['required']">Email is required</div>
+              <div *ngIf="f['email'].errors['email']">Please enter a valid email address</div>
             </div>
           </div>
           
@@ -148,8 +148,8 @@
                  [ngClass]="{ 'is-invalid': submitted && f['currentPassword'].errors }"
               >
             </div>
-            <div *ngIf="passwordSubmitted && p.currentPassword.errors" class="invalid-feedback">
-              <div *ngIf="p.currentPassword.errors.required">Current password is required</div>
+            <div *ngIf="passwordSubmitted && p['currentPassword'].errors" class="invalid-feedback">
+              <div *ngIf="p['currentPassword'].errors['required']">Current password is required</div>
             </div>
           </div>
           
@@ -170,9 +170,9 @@
                 [ngClass]="{ 'is-invalid': submitted && f['newPassword'].errors }"
               >
             </div>
-            <div *ngIf="passwordSubmitted && p.newPassword.errors" class="invalid-feedback">
-              <div *ngIf="p.newPassword.errors.required">New password is required</div>
-              <div *ngIf="p.newPassword.errors.minlength">Password must be at least 6 characters</div>
+            <div *ngIf="passwordSubmitted && p['newPassword'].errors" class="invalid-feedback">
+              <div *ngIf="p['newPassword'].errors['required']">New password is required</div>
+              <div *ngIf="p['newPassword'].errors['minlength']">Password must be at least 6 characters</div>
             </div>
           </div>
           
@@ -193,9 +193,9 @@
                  [ngClass]="{ 'is-invalid': submitted && f['confirmPassword'].errors }"
               >
             </div>
-            <div *ngIf="passwordSubmitted && p.confirmPassword.errors" class="invalid-feedback">
-              <div *ngIf="p.confirmPassword.errors.required">Confirm password is required</div>
-              <div *ngIf="p.confirmPassword.errors.mustMatch">Passwords do not match</div>
+            <div *ngIf="passwordSubmitted && p['confirmPassword'].errors" class="invalid-feedback">
+              <div *ngIf="p['confirmPassword'].errors['required']">Confirm password is required</div>
+              <div *ngIf="p['confirmPassword'].errors['mustMatch']">Passwords do not match</div>
             </div>
           </div>
           

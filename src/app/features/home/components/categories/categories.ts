@@ -1,7 +1,7 @@
 import { CommonModule, NgFor } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { notificationService } from '../../../../core/auth/services/notification';
+import { NotificationService as notificationService } from '../../../../core/auth/services/notification';
 import { CategoryService } from '../../../../core/auth/services/category-service';
 import { Category } from '../../../../core/auth/models/category';
 import { Product } from '../../../../core/auth/models/product';

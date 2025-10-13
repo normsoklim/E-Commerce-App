@@ -3,7 +3,7 @@ import { CurrencyPipe } from "../../../../shared/pipes/currency-pipe";
 import { NgIf } from '@angular/common';
 import { CartService } from '../../../../core/auth/services/cart-service';
 import { CartItem as CartItems } from '../../../../core/auth/models/cart';
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-cart-item',
   imports: [CurrencyPipe, NgIf],
@@ -15,17 +15,12 @@ export class CartItem {
   @Output() remove = new EventEmitter<string>();
   @Output() quantityChange = new EventEmitter<{ itemId: string; quantity: number }>();
   
+  constructor(private notificationService: NotificationService) {}
+  
   removeItem() {
-  Swal.fire({
-    title: "Are you sure?",
-    text: "You won't be able to revert this!",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonColor: "#3085d6",
-    cancelButtonColor: "#d33",
-    confirmButtonText: "Yes, delete it!"
-  }).then((result: { isConfirmed: boolean }) => {
-    if (result.isConfirmed) {
+    // Show confirmation using notification service or simple confirm
+    const confirmed = confirm("Are you sure you want to remove this item? You won't be able to revert this!");
+    if (confirmed) {
       const element = document.getElementById(this.item.productId);
 
       // Start fade-out animation if element exists
@@ -37,28 +32,15 @@ export class CartItem {
           this.remove.emit(this.item.productId);
 
           // Show success message after removing
-          Swal.fire({
-            title: "Deleted!",
-            text: "The item has been removed from your cart.",
-            icon: "success",
-            timer: 1500,
-            showConfirmButton: false
-          });
+          this.notificationService.showSuccess("The item has been removed from your cart.");
         }, 300); // match CSS fade-out duration
       } else {
         // fallback if element not found
         this.remove.emit(this.item.productId);
-        Swal.fire({
-          title: "Deleted!",
-          text: "The item has been removed from your cart.",
-          icon: "success",
-          timer: 1500,
-          showConfirmButton: false
-        });
+        this.notificationService.showSuccess("The item has been removed from your cart.");
       }
     }
-  });
-}
+  }
   increaseQty() {
     this.quantityChange.emit({ itemId: this.item.productId, quantity: this.item.quantity + 1 });
   }

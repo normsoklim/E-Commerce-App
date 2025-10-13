@@ -36,6 +36,7 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
+/src/app/envirements/
 
 # System files
 .DS_Store
@@ -43,6 +44,4 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Environment files (inside src/app)
-src/app/environment*.ts
-src\app\envirements
+

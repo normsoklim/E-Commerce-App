@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 
 @Component({
   selector: 'app-account-settings',
-  imports: [NgClass,ReactiveFormsModule],
+  imports: [NgClass, ReactiveFormsModule, NgIf],
   standalone:true,
   templateUrl:'./account-settings.html',
   styleUrl:'./account-settings.css'

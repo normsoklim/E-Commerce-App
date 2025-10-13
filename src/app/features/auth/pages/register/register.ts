@@ -2,9 +2,8 @@ import { NgClass, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { notificationService } from '../../../../core/auth/services/notification';
+import { NotificationService } from '../../../../core/auth/services/notification';
 import { AuthService } from '../../../../core/auth/services/auth-service';
-declare const Swal: any;
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink, NgIf, NgClass],
@@ -21,7 +20,8 @@ export class Register {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private notificationService: NotificationService
   ) {
     this.registerForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
@@ -59,11 +59,7 @@ export class Register {
     this.authService.register(userData).subscribe({
       next: (user) => {
         this.successMessage = `Registration successful! Welcome, ${user.name}!`;
-        Swal.fire({
-          title: "Registration successful!",
-          icon: "success",
-          draggable: true
-        });
+        this.notificationService.showSuccess(`Registration successful! Welcome, ${user.name}!`);
          this.isLoading = false;
         // Redirect to login after a short delay
         setTimeout(() => {
@@ -71,7 +67,9 @@ export class Register {
         }, 2000);
       },
       error: (err) => {
-        this.errorMessage = err.error?.message || err.message || 'Registration failed. Please try again.';
+        const errorMessage = err.error?.message || err.message || 'Registration failed. Please try again.';
+        this.errorMessage = errorMessage;
+        this.notificationService.showError(errorMessage);
         this.isLoading = false;
         console.error('Registration error:', err);
       }

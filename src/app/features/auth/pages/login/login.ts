@@ -4,10 +4,11 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../../core/auth/services/auth-service';
 import { User } from '../../../../core/auth/models/user';
+import { NotificationService } from '../../../../core/auth/services/notification';
 
 @Component({
   selector: 'app-login',
-  imports: [NgClass, ReactiveFormsModule, RouterOutlet, RouterLink, NgIf],
+  imports: [NgClass, ReactiveFormsModule, RouterLink, NgIf],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -22,7 +23,8 @@ export class Login {
     private formBuilder: FormBuilder,
     private router: Router,
     private route: ActivatedRoute,
-    private authService: AuthService
+    private authService: AuthService,
+    private notificationService: NotificationService
   ) {
     // Initialize form in constructor to ensure it's available immediately
     this.loginForm = this.formBuilder.group({
@@ -74,7 +76,9 @@ export class Login {
         this.loading = false;
       },
       error: (err) => {
-        this.error = err.error?.message || err.message || 'Login failed';
+        const errorMessage = err.error?.message || err.message || 'Login failed';
+        this.error = errorMessage;
+        this.notificationService.showError(errorMessage);
         this.loading = false;
       }
     });

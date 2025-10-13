@@ -5,7 +5,7 @@ import { catchError, map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { CartService } from '../../../../core/auth/services/cart-service';
 import { WishlistService } from '../../../../core/auth/services/wishlist-service';
 import { CurrencyPipe } from '../../../../shared/pipes/currency-pipe';
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-wishlist',
   imports: [NgFor, RouterLink, AsyncPipe, NgIf, DecimalPipe, CurrencyPipe],
@@ -27,7 +27,8 @@ export class Wishlist {
 
   constructor(
     private wishlistService: WishlistService,
-    private cartService: CartService
+    private cartService: CartService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -103,32 +104,14 @@ export class Wishlist {
 
   // Remove item from wishlist
   removeFromWishlist(productId: string): void {
-    Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
-    }).then((result: { isConfirmed: any; }) => {
-      if (result.isConfirmed) {
-        this.wishlistService.removeFromWishlist(productId);
-        Swal.fire('Deleted!', 'Your wishlist item has been removed.', 'success');
-      }
-    });
+    this.wishlistService.removeFromWishlist(productId);
+    this.notificationService.showSuccess('Your wishlist item has been removed.');
   }
 
   // Add item to cart
   addToCart(product: any): void {
     this.cartService.addToCart(product);
-    Swal.fire({
-      icon: 'success',
-      title: 'Added to Cart',
-      text: `${product.name} has been added to your cart.`,
-      timer: 1500,
-      showConfirmButton: false
-    });
+    this.notificationService.showSuccess(`${product.name} has been added to your cart.`);
   }
 
   /** Discount percentage for a product */

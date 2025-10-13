@@ -11,8 +11,8 @@ import { WishlistService } from '../../../../core/auth/services/wishlist-service
 import { catchError, combineLatest, map, max, Observable, of, switchMap, tap } from 'rxjs';
 import { Product } from '../../../../core/auth/models/product';
 import { AuthService } from '../../../../core/auth/services/auth-service';
+import { NotificationService } from '../../../../core/auth/services/notification';
 
-declare var Swal: any;
 @Component({
   selector: 'app-product-detail',
   imports: [CurrencyPipe, NgFor, RouterLink, FormsModule, NgIf, AsyncPipe, NgIf, ReactiveFormsModule, DecimalPipe],
@@ -51,7 +51,8 @@ export class ProductDetail {
     private wishlistService: WishlistService,
     private authService: AuthService,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private notificationService: NotificationService
   ) {
     this.reviewForm = this.fb.group({
       rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],
@@ -188,7 +189,7 @@ export class ProductDetail {
   // Cart & Wishlist
   addToCart(): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({ icon: "error", title: "You need to be logged in", text: "Please log in to add items to cart" });
+      this.notificationService.showError('You need to be logged in. Please log in to add items to cart');
       this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
@@ -197,14 +198,14 @@ export class ProductDetail {
       if (product) {
         const priceToUse = product.discountPrice || product.price;
         this.cartService.addToCart({ ...product, price: priceToUse }, this.quantity);
-        Swal.fire('Added!', `${product.name} added to cart.`, 'success');
+        this.notificationService.showSuccess(`${product.name} added to cart.`);
       }
     });
   }
 
   addToWishlist(): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({ icon: "error", title: "You need to be logged in", text: "Please log in to add wishlist items" });
+      this.notificationService.showError('You need to be logged in. Please log in to add wishlist items');
       this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
@@ -212,6 +213,7 @@ export class ProductDetail {
       if (product) {
         this.wishlistService.addToWishlist(product);
         this.inWishlist = true;
+        this.notificationService.showSuccess(`${product.name} added to wishlist!`);
       }
     });
   }
@@ -221,6 +223,7 @@ export class ProductDetail {
       if (product) {
         this.wishlistService.removeFromWishlist(product._id || product.id);
         this.inWishlist = false;
+        this.notificationService.showSuccess(`${product.name} removed from wishlist!`);
       }
     });
   }

@@ -3,38 +3,121 @@
   top: 20px;
   right: 20px;
   z-index: 9999;
-  max-width: 350px;
+  max-width: 400px;
+  width: auto;
 }
 
 .notification {
-  margin-bottom: 10px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   animation: slideIn 0.3s ease;
-  padding: 15px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  transition: all 0.3s ease;
 }
 
-.notification i {
+.notification::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 4px;
+}
+
+.notification.alert-success {
+  background-color: #f8fff8;
+  color: #155724;
+}
+
+.notification.alert-success::before {
+  background-color: #28a745;
+}
+
+.notification.alert-danger {
+  background-color: #fff8f8;
+  color: #721c24;
+}
+
+.notification.alert-danger::before {
+  background-color: #dc3545;
+}
+
+.notification.alert-warning {
+  background-color: #fffdf5;
+  color: #856404;
+}
+
+.notification.alert-warning::before {
+  background-color: #ffc107;
+}
+
+.notification.alert-info {
+  background-color: #f0f8ff;
+  color: #0c5460;
+}
+
+.notification.alert-info::before {
+  background-color: #17a2b8;
+}
+
+.notification-icon {
   margin-right: 12px;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .notification-message {
-  flex-grow: 1;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.notification-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
 }
 
 .notification .close {
-  margin-left: 15px;
-  opacity: 0.7;
+  background: transparent;
+  border: none;
+  color: #6c757d;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-left: 10px;
+  transition: all 0.2s ease;
 }
 
 .notification .close:hover {
-  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #495057;
 }
 
 @keyframes slideIn {
   from {
-    transform: translateX(100%);
+    transform: translateX(120%);
     opacity: 0;
   }
   to {
@@ -43,10 +126,61 @@
   }
 }
 
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.notification.fade-out {
+  animation: slideOut 0.3s ease forwards;
+}
+
 @media (max-width: 576px) {
   .notification-container {
-    left: 20px;
-    right: 20px;
+    left: 15px;
+    right: 15px;
     max-width: none;
+  }
+}
+
+.notification-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  width: 100%;
+}
+
+.notification-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  width: 100%;
+  overflow: hidden;
+}
+
+.notification-progress-bar {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  width: 100%;
+  animation: countdown linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes countdown {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
   }
 }

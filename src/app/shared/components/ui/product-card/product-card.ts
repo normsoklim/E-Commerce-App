@@ -11,7 +11,7 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { MatButtonModule } from '@angular/material/button';
 import { Product } from '../../../../core/auth/models/product';
 import { ProductQuickViewDialog } from '../../../dialogs/product-quick-view-dialog/product-quick-view-dialog';
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-product-card',
   imports: [CurrencyPipe, Rating, NgIf, RouterLink, MatDialogModule,DecimalPipe,CommonModule,MatButtonModule,Rating],
@@ -29,7 +29,8 @@ export class ProductCard {
     private cartService: CartService,
     private wishlistService: WishlistService,
     private authService: AuthService,
-    private matDialog: MatDialog
+    private matDialog: MatDialog,
+    private notificationService: NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -81,13 +82,7 @@ export class ProductCard {
 
     if (this.product) {
       this.cartService.addToCart(this.product, 1);
-      Swal.fire({
-        icon: 'success',
-        title: 'Added to Cart',
-        text: `${this.product.name} has been added to your cart.`,
-        timer: 1500,
-        showConfirmButton: false
-      });
+      this.notificationService.showSuccess(`${this.product.name} has been added to your cart.`);
     }
   }
 
@@ -100,13 +95,7 @@ export class ProductCard {
 
     if (this.product) {
       this.wishlistService.addToWishlist(this.product);
-      Swal.fire({
-        icon: 'success',
-        title: 'Added to Wishlist',
-        text: `${this.product.name} has been added to your wishlist.`,
-        timer: 1500,
-        showConfirmButton: false
-      });
+      this.notificationService.showSuccess(`${this.product.name} has been added to your wishlist.`);
     }
   }
 

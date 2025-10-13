@@ -4,7 +4,7 @@ import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Storage } from '../../../../core/auth/services/storage';
 import { Notification } from '../../../../core/auth/models/notification';
-import { notificationService } from '../../../../core/auth/services/notification';
+import { NotificationService } from '../../../../core/auth/services/notification';
 import { SafeRatingPipe } from '../../../../shared/pipes/safe-pipe';
 import { ProductService } from '../../../../core/auth/services/product-service';
 import { CartService } from '../../../../core/auth/services/cart-service';
@@ -13,7 +13,6 @@ import { ProductCard } from "../../../../shared/components/ui/product-card/produ
 import {  FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Product } from '../../../../core/auth/models/product';
 
-declare var Swal: any;
 @Component({
   selector: 'app-featured-products',
   imports: [CurrencyPipe, NgIf, NgFor, CommonModule, RouterLink, SafeRatingPipe, ProductCard, FormsModule],
@@ -37,7 +36,7 @@ export class FeaturedProducts {
     private cartService: CartService,
     private wishlistService: WishlistService,
     private router: Router,
-    private notificationService: notificationService
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -86,24 +85,12 @@ export class FeaturedProducts {
 
   addToCart(product: Product): void {
     this.cartService.addToCart(product, 1);
-    Swal.fire({
-      icon: 'success',
-      title: 'Added to Cart',
-      text: `${product.name} has been added to your cart.`,
-      timer: 1500,
-      showConfirmButton: false
-    });
+    this.notificationService.showSuccess(`${product.name} has been added to your cart.`);
   }
 
   addToWishlist(product: Product): void {
     this.wishlistService.addToWishlist(product);
-    Swal.fire({
-      icon: 'success',
-      title: 'Added to Wishlist',
-      text: `${product.name} has been added to your wishlist.`,
-      timer: 1500,
-      showConfirmButton: false
-    });
+    this.notificationService.showSuccess(`${product.name} has been added to your wishlist.`);
   }
 
   showQuickView(product: Product): void {

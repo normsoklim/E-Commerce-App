@@ -15,7 +15,7 @@ import { Product as ProductModel } from '../../../../core/auth/models/product';
 import {Category as CategoryModel} from '../../../../core/auth/models/category';
 import { FormsModule, NgModel } from '@angular/forms';
 import { ProductList } from "../../../../features/product/page/product-list/product-list";
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 // Define interfaces for better type safety
 // Define interfaces for better type safety
 interface Product {
@@ -117,7 +117,8 @@ export class CategoryDetail {
     private categoryService: CategoryService,
     private cartService: CartService,
     private wishlistService: WishlistService,
-    private authService: AuthService
+    private authService: AuthService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -361,7 +362,7 @@ export class CategoryDetail {
     
     const productId = product.id || product._id;
     if (!productId) {
-      Swal.fire('Error', 'Product ID is missing', 'error');
+      this.notificationService.showError('Product ID is missing');
       return;
     }
     
@@ -373,11 +374,7 @@ export class CategoryDetail {
   // Add product to cart
   onAddToCart(product: Product): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({
-        icon: 'error',
-        title: 'You need to be logged in',
-        text: 'Please log in to add items to cart'
-      });
+      this.notificationService.showError('Please log in to add items to cart');
       this.router.navigate(['/auth/login'], {
         queryParams: { returnUrl: this.router.url }
       });
@@ -393,22 +390,12 @@ export class CategoryDetail {
       const priceToUse = product.discountPrice || product.price;
       this.cartService.addToCart({ ...product, price: priceToUse }, 1);
       
-      Swal.fire({
-        icon: 'success',
-        title: 'Added to Cart',
-        text: `${product.name} has been added to your cart.`,
-        timer: 1500,
-        showConfirmButton: false
-      });
+      this.notificationService.showSuccess(`${product.name} has been added to your cart.`);
       
       console.log('Added to cart:', product.name);
     } catch (error) {
       console.error('Error adding to cart:', error);
-      Swal.fire({
-        icon: 'error',
-        title: 'Failed to Add to Cart',
-        text: 'There was an error adding the product to your cart. Please try again.'
-      });
+      this.notificationService.showError('There was an error adding the product to your cart. Please try again.');
     } finally {
       this.loadingCart.delete(productId);
     }
@@ -417,11 +404,7 @@ export class CategoryDetail {
   // Add product to wishlist
   onAddToWishlist(product: Product): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({
-        icon: 'error',
-        title: 'You need to be logged in',
-        text: 'Please log in to add wishlist items'
-      });
+      this.notificationService.showError('Please log in to add wishlist items');
       this.router.navigate(['/auth/login'], {
         queryParams: { returnUrl: this.router.url }
       });
@@ -436,22 +419,12 @@ export class CategoryDetail {
     try {
       this.wishlistService.addToWishlist(product);
       
-      Swal.fire({
-        icon: 'success',
-        title: 'Added to Wishlist',
-        text: `${product.name} has been added to your wishlist.`,
-        timer: 1500,
-        showConfirmButton: false
-      });
+      this.notificationService.showSuccess(`${product.name} has been added to your wishlist.`);
       
       console.log('Added to wishlist:', product.name);
     } catch (error) {
       console.error('Error adding to wishlist:', error);
-      Swal.fire({
-        icon: 'error',
-        title: 'Failed to Add to Wishlist',
-        text: 'There was an error adding the product to your wishlist. Please try again.'
-      });
+      this.notificationService.showError('There was an error adding the product to your wishlist. Please try again.');
     } finally {
       this.loadingWishlist.delete(productId);
     }

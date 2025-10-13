@@ -4,10 +4,10 @@ import { CommonModule } from '@angular/common';
 import { Hero } from "../../components/hero/hero";
 import { FeaturedProducts } from "../../components/featured-products/featured-products";
 import { Categories } from "../../components/categories/categories";
-import { notificationService } from '../../../../core/auth/services/notification';
+import { NotificationService as notificationService } from '../../../../core/auth/services/notification';
 
 @Component({
-  selector: 'app-home', 
+  selector: 'app-home',   
   imports: [ Hero, FeaturedProducts,Categories,RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css'
@@ -20,6 +20,31 @@ export class Home {
 
   ngOnInit(): void {
     // Initialize home page
+  }
+
+  // Test notification functionality
+  testNotification(type: 'success' | 'error' | 'info' | 'warning'): void {
+    const messages = {
+      success: 'This is a success notification!',
+      error: 'This is an error notification!',
+      info: 'This is an info notification!',
+      warning: 'This is a warning notification!'
+    };
+    
+    switch(type) {
+      case 'success':
+        this.notificationService.showSuccess(messages.success);
+        break;
+      case 'error':
+        this.notificationService.showError(messages.error);
+        break;
+      case 'info':
+        this.notificationService.showInfo(messages.info);
+        break;
+      case 'warning':
+        this.notificationService.showWarning(messages.warning);
+        break;
+    }
   }
 
   // Navigate featured products carousel

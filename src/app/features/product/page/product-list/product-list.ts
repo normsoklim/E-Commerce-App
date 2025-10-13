@@ -19,7 +19,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { LoginDialog } from '../../../../shared/dialogs/login-dialog/login-dialog';
 import { ProductQuickViewDialog } from '../../../../shared/dialogs/product-quick-view-dialog/product-quick-view-dialog';
 
-declare var Swal: any;
+import { NotificationService } from '../../../../core/auth/services/notification';
 // Define interfaces for better type safety
 export interface FilterState {
   priceRange: { min: number; max: number };
@@ -148,7 +148,8 @@ export class ProductList {
     private wishlistService: WishlistService,
     private authService: AuthService, // Added missing authService
     private snackBar: MatSnackBar,
-    private dialog: MatDialog // Added missing dialog
+    private dialog: MatDialog, // Added missing dialog
+    private notificationService: NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -508,11 +509,7 @@ export class ProductList {
 
   onAddToCart(product: Product): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({
-        icon: "error",
-        title: "You need to be logged in",
-        text: "Please log in to add items to cart"
-      });
+      this.notificationService.showError("Please log in to add items to cart");
       this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
@@ -523,19 +520,15 @@ export class ProductList {
       this.cartService.addToCart({ ...product, price: priceToUse }, 1);
 
       // Just show the success message directly
-      Swal.fire('Added!', `${product.name} added to cart.`, 'success');
+      this.notificationService.showSuccess(`${product.name} added to cart.`);
     } catch (error) {
-      Swal.fire('Error!', 'Failed to add product to cart', 'error');
+      this.notificationService.showError('Failed to add product to cart');
     }
   }
 
   onAddToWishlist(product: Product): void {
     if (!this.authService.isAuthenticated) {
-      Swal.fire({
-        icon: "error",
-        title: "You need to be logged in",
-        text: "Please log in to add items to wishlist"
-      });
+      this.notificationService.showError("Please log in to add items to wishlist");
       this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
@@ -545,9 +538,9 @@ export class ProductList {
       this.wishlistService.addToWishlist(product);
 
       // Just show the success message directly
-      Swal.fire('Added!', `${product.name} added to wishlist.`, 'success');
+      this.notificationService.showSuccess(`${product.name} added to wishlist.`);
     } catch (error) {
-      Swal.fire('Error!', 'Failed to add to wishlist', 'error');
+      this.notificationService.showError('Failed to add to wishlist');
     }
   }
 

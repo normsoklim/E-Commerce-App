@@ -1,21 +1,29 @@
 <div class="notification-container">
-  <div 
-    *ngFor="let notification of notifications" 
-    class="alert alert-dismissible fade show notification"
+  <div
+    *ngFor="let notification of notifications"
+    class="notification"
     [ngClass]="getNotificationClass(notification.type)"
+    [attr.data-duration]="notification.duration"
     role="alert"
   >
-    <div class="d-flex align-items-center">
+    <div class="notification-icon">
       <i [ngClass]="getNotificationIcon(notification.type)"></i>
-      <span class="notification-message">{{ notification.message }}</span>
-      <button 
-        *ngIf="notification.dismissible"
-        type="button" 
-        class="close ml-auto" 
-        (click)="removeNotification(notification.id)"
-      >
-        <span aria-hidden="true">&times;</span>
-      </button>
+    </div>
+    <div class="notification-content">
+      <div class="notification-message">{{ notification.message }}</div>
+      <div class="notification-time" *ngIf="notification.timestamp">{{ notification.timestamp | date:'short' }}</div>
+    </div>
+    <button
+      *ngIf="notification.dismissible !== false"
+      type="button"
+      class="close"
+      (click)="dismissNotification(notification)"
+      aria-label="Close"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <div class="notification-progress" *ngIf="notification.duration && notification.duration > 0">
+      <div class="notification-progress-bar" [style.animation-duration]="notification.duration + 'ms'"></div>
     </div>
   </div>
 </div>
