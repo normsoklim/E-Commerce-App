@@ -1,0 +1,43 @@
+<div class="cart-item card mb-3 shadow-sm fade-in" [id]="item.productId">
+  <div class="row no-gutters align-items-center p-2">
+    <!-- Product image -->
+    <div class="col-3 col-md-2 text-center">
+      <img [src]="item.image || 'assets/placeholder.jpg'" [alt]="item.name" 
+           class="img-fluid rounded cart-item-img">
+    </div>
+
+    <!-- Product details -->
+    <div class="col-5 col-md-4">
+      <h5 class="mb-1">{{ item.name }}</h5>
+      <p *ngIf="item.originalPrice && item.originalPrice > item.price" 
+         class="text-danger mb-0 small">
+        Discounted from ${{ item.originalPrice.toFixed(2) }}
+      </p>
+    </div>
+
+    <!-- Quantity controls -->
+    <div class="col-4 col-md-2 text-center">
+      <div class="input-group quantity-control">
+        <div class="input-group-prepend">
+          <button class="btn btn-outline-secondary btn-sm" (click)="decreaseQty()" [disabled]="item.quantity <= 1">-</button>
+        </div>
+        <input type="text" class="form-control form-control-sm text-center" [value]="item.quantity" readonly>
+        <div class="input-group-append">
+          <button class="btn btn-outline-secondary btn-sm" (click)="increaseQty()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item price -->
+    <div class="col-6 col-md-2 text-center">
+      <strong>${{ (item.price * item.quantity).toFixed(2) }}</strong>
+    </div>
+
+    <!-- Remove button -->
+    <div class="col-6 col-md-2 text-center">
+      <button class="btn btn-danger btn-sm" (click)="removeItem()">
+        <i class="fa fa-trash"></i> Remove
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="product-card card h-100 shadow-sm border-0 position-relative overflow-hidden">
+  <!-- Product Image -->
+  <div class="product-image-container position-relative">
+    <img [src]="product?.image?.[0] || 'assets/placeholder.png'" [alt]="product?.name || 'Product Image'"
+      class="product-image img-fluid rounded-top" style="height: 200px; object-fit: contain;" />
+
+    <div class="product-badges position-absolute top-0 start-0 p-2 d-flex flex-column gap-2">
+      <span class="badge badge-discount" *ngIf="(product?.discountPercentage || 0) > 0">
+        -{{ product.discountPercentage }}%
+      </span>
+      <span class="badge badge-new" *ngIf="product?.isNew">New</span>
+    </div>
+
+    <!-- Action Buttons (appear on hover) -->
+    <div
+      class="product-actions position-absolute top-50 start-50 translate-middle d-flex gap-2 opacity-0 hover-opacity transition">
+      <button class="btn btn-sm btn-light shadow-sm" (click)="openQuickView()">
+        <i class="fas fa-eye"></i>
+      </button>
+      <button class="btn btn-sm btn-light shadow-sm" (click)="onAddToWishlist()">
+        <i class="fas fa-heart"></i>
+      </button>
+      <button class="btn btn-primary btn-sm shadow-sm" (click)="onAddToCart()">
+        <i class="fas fa-shopping-cart"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="card-body d-flex flex-column pt-3">
+    <div class="text-muted small mb-1" *ngIf="product?.brand">{{ product.brand }}</div>
+    <h5 class="product-title fw-semibold mb-1">{{ product?.name || 'Product Name' }}</h5>
+    <p class="product-description text-truncate text-muted mb-2">{{ product?.description || '' }}</p>
+
+    <!-- Rating -->
+    <div class="mb-2 d-flex align-items-center" *ngIf="product?.rating && product?.reviews?.length">
+      <app-rating [rating]="product?.rating || 0" [maxRating]="5"></app-rating>
+      <span class="text-muted small ms-2">
+        {{ product.reviews?.length || 0 }} user{{ (product.reviews?.length || 0) > 1 ? 's' : '' }}
+      </span>
+
+    </div>
+
+    <!-- Price -->
+    <div class="product-price mb-3 d-flex flex-wrap align-items-center gap-2">
+      <span class="current-price fw-bold text-danger">
+        ${{ product?.price?.toFixed(2) || '0.00' }}
+      </span>
+      <span class="current-price fw-bold text-success">
+        ៛{{ ((product?.price || 0) * 4100) | number:'1.0-0' }}
+      </span>
+      <span class="original-price text-muted ms-2" *ngIf="(product?.originalPrice || 0) > (product?.price || 0)">
+        <s>${{ product.originalPrice?.toFixed(2) || '0.00' }}</s>
+        <s>{{ ((product.originalPrice || 0) * 4100) | number:'1.0-0' }} ៛</s>
+      </span>
+
+    </div>
+
+    <!-- Add to Cart Button -->
+    <button class="btn btn-primary mt-auto w-100 py-2 fw-semibold" (click)="onAddToCart()">
+      Add to Cart
+    </button>
+  </div>
+</div>

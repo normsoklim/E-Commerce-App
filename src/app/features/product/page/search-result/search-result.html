@@ -1,0 +1,90 @@
+<div class="search-results-container">
+  <!-- Search Header -->
+  <div class="search-header">
+    <h1>Search Results for "{{ searchQuery }}"</h1>
+    <p *ngIf="!loading && !error" class="results-count">
+      Showing {{ searchResults.length }} of {{ totalItems }} products
+    </p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading search results...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-container">
+    <p>{{ error }}</p>
+    <button (click)="loadSearchResults()" class="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Controls Section -->
+  <div *ngIf="!loading && !error" class="controls-section">
+    <!-- Sort Options -->
+    <div class="sort-container">
+      <label for="sort-select">Sort by:</label>
+      <select id="sort-select" [(ngModel)]="sortOption" (ngModelChange)="sortProducts(sortOption)">
+        <option value="relevance">Relevance</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filter-container">
+      <button (click)="applyFilters({})" class="filter-btn">Apply Filters</button>
+      <button (click)="resetFilters()" class="reset-btn">Reset</button>
+    </div>
+  </div>
+
+  <!-- Results Grid -->
+  <div *ngIf="!loading && !error && searchResults.length > 0" class="results-grid">
+    <div *ngFor="let product of searchResults" class="product-card-wrapper">
+      <app-product-card 
+        [product]="product"
+        (addToCart)="addToCart(product)"
+        (addToWishlist)="addToWishlist(product)"
+        (quickView)="showQuickView(product)">
+      </app-product-card>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!loading && !error && searchResults.length === 0" class="no-results">
+    <h2>No products found</h2>
+    <p>Try adjusting your search or filters to find what you're looking for.</p>
+    <button (click)="resetFilters()" class="reset-btn">Reset Filters</button>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading && !error && totalPages > 1" class="pagination-container">
+    <button 
+      [disabled]="currentPage === 1" 
+      (click)="changePage(currentPage - 1)" 
+      class="page-btn">
+      Previous
+    </button>
+    
+    <div class="page-numbers">
+      <button 
+        *ngFor="let page of getPageNumbers()" 
+        (click)="changePage(page)"
+        [class.active]="currentPage === page"
+        [class.ellipsis]="page === -1"
+        [disabled]="page === -1"
+        class="page-btn">
+        {{ page === -1 ? '...' : page }}
+      </button>
+    </div>
+    
+    <button 
+      [disabled]="currentPage === totalPages" 
+      (click)="changePage(currentPage + 1)" 
+      class="page-btn">
+      Next
+    </button>
+  </div>
+</div>

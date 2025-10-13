@@ -1,0 +1,104 @@
+<header class="navbar navbar-expand-lg navbar-dark modern-header sticky-top shadow-sm py-2">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center brand-hover" routerLink="/">
+      <img src="/assets/logo-ecommerceapp.png" alt="ShopEase Logo" height="42" class="me-2 brand-logo" />
+      <div class="lh-1">
+        <strong class="fw-bold">ShopEase</strong><br />
+        <small class="text-light opacity-75">Your Shopping Destination</small>
+      </div>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler border-0 p-0" type="button" (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav" [class.show]="isMenuOpen">
+      <!-- Search (desktop) -->
+      <div class="mx-auto d-none d-lg-block search-wrapper">
+        <app-search-bar 
+          (searchPerformed)="onSearchPerformed($event)"
+          (productSelected)="onProductSelected($event)">
+        </app-search-bar>
+      </div>
+
+      <!-- Nav links -->
+      <ul class="navbar-nav align-items-center ms-lg-3">
+        <li class="nav-item mx-1">
+          <a class="nav-link nav-animate" routerLink="/products-list" routerLinkActive="active">
+            <i class="fas fa-th-large me-1"></i> Products
+          </a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link nav-animate" routerLink="/categories" routerLinkActive="active">
+            <i class="fas fa-list me-1"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item mx-1">
+          <a class="nav-link nav-animate" routerLink="/deal" routerLinkActive="active">
+            <i class="fas fa-fire me-1 text-warning"></i> Deals
+          </a>
+        </li>
+
+        <!-- Wishlist -->
+        <li class="nav-item ms-2 position-relative">
+          <button class="btn icon-btn" routerLink="/user/wishlist">
+            <i class="far fa-heart"></i>
+            <span *ngIf="favoriteCount > 0"
+              class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill small">
+              {{ favoriteCount }}
+            </span>
+          </button>
+        </li>
+
+        <!-- Cart -->
+        <li class="nav-item ms-2 position-relative">
+          <button class="btn icon-btn" (click)="openCartDialog()">
+            <i class="fas fa-shopping-cart"></i>
+            <span *ngIf="cartItemCount > 0"
+              class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill small">
+              {{ cartItemCount }}
+            </span>
+          </button>
+        </li>
+
+        <!-- Authenticated User -->
+        <li class="nav-item dropdown ms-3" *ngIf="authService.isAuthenticated; else loginSection">
+          <button class="btn user-btn d-flex align-items-center" (click)="toggleUserMenu()">
+            <i class="fas fa-user-circle fa-lg me-1"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end fade-in shadow-sm" [class.show]="isUserMenuOpen">
+            <a class="dropdown-item" routerLink="/auth/profile"><i class="fas fa-user me-2"></i> My Profile</a>
+            <a class="dropdown-item" routerLink="/user/orders"><i class="fas fa-box me-2"></i> My Orders</a>
+            <a class="dropdown-item" routerLink="/user/wishlist"><i class="fas fa-heart me-2"></i> My Wishlist</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item text-danger logout-item" (click)="logout()">
+              <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </div>
+        </li>
+
+        <!-- Login Button -->
+        <ng-template #loginSection>
+          <li class="nav-item ms-3">
+            <a class="btn btn-outline-light rounded-pill px-3 login-btn" routerLink="/auth">
+              <i class="fas fa-user-circle me-1"></i> Login
+            </a>
+          </li>
+        </ng-template>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Search -->
+<div class="d-lg-none bg-light py-3 mobile-search shadow-sm">
+  <div class="container">
+    <app-search-bar 
+      (searchPerformed)="onSearchPerformed($event)"
+      (productSelected)="onProductSelected($event)">
+    </app-search-bar>
+  </div>
+</div>

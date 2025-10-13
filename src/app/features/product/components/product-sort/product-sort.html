@@ -1,0 +1,186 @@
+<div class="product-sort" [class.compact]="isCompact" (clickOutside)="onClickOutside($event)">
+  <!-- Desktop Sort Controls -->
+  <div class="sort-controls d-none d-lg-flex align-items-center justify-content-between">
+    <!-- Results Count -->
+    <div class="results-count" *ngIf="showItemCount">
+      <span class="count-text" *ngIf="totalItems > 0">{{ itemsRange }}</span>
+      <span class="count-text" *ngIf="totalItems === 0">No products found</span>
+    </div>
+
+    <!-- Sort Options -->
+    <div class="sort-options">
+      <!-- Sort Dropdown -->
+      <div class="sort-dropdown" [class.open]="isDropdownOpen">
+        <button class="sort-dropdown-btn" 
+                (click)="toggleDropdown()"
+                (keydown)="onDropdownKeydown($event)"
+                [disabled]="loading"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="isDropdownOpen">
+          <i class="fas" [ngClass]="getSelectedSortIcon()"></i>
+          <span class="sort-text">{{ getSelectedSortText() }}</span>
+          <i class="fas fa-chevron-down dropdown-arrow" [class.rotated]="isDropdownOpen"></i>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu" 
+             [class.show]="isDropdownOpen"
+             role="listbox">
+          <div class="dropdown-header">
+            <span>Sort by</span>
+          </div>
+          
+          <div class="dropdown-items">
+            <div class="dropdown-item" 
+                 *ngFor="let option of sortOptions; trackBy: trackByValue"
+                 [class.active]="isSortActive(option)"
+                 [class.disabled]="option.disabled"
+                 role="option"
+                 [aria-selected]="isSortActive(option)"
+                 (click)="onSortChange(option.value)"
+                 (keydown)="onSortKeydown($event, option)"
+                 tabindex="0">
+              <div class="item-content">
+                <i class="fas" [ngClass]="getSortIconClass(option)"></i>
+                <div class="item-text">
+                  <span class="item-label">{{ option.label }}</span>
+                  <span class="item-description" *ngIf="option.description">
+                    {{ option.description }}
+                  </span>
+                </div>
+                <i class="fas fa-check check-icon" *ngIf="isSortActive(option)"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Options -->
+      <div class="view-options" *ngIf="showViewOptions">
+        <div class="btn-group view-toggle" role="group">
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  [class.active]="currentView === 'grid'"
+                  (click)="onViewChange('grid')"
+                  title="Grid view">
+            <i class="fas fa-th"></i>
+          </button>
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  [class.active]="currentView === 'list'"
+                  (click)="onViewChange('list')"
+                  title="List view">
+            <i class="fas fa-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Items Per Page - FIXED VERSION -->
+      <div class="per-page-options" *ngIf="showPerPageOptions">
+        <label class="per-page-label">Show:</label>
+        <select class="form-select per-page-select" 
+                [value]="itemsPerPage ?? 12"
+                (change)="onItemsPerPageChange($any($event.target)?.value)"
+                [disabled]="loading">
+          <option *ngFor="let option of itemsPerPageOptions; trackBy: trackByNumber" 
+                  [value]="option">
+            {{ option }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sort Controls -->
+  <div class="mobile-sort-controls d-lg-none">
+    <!-- Mobile Sort Button -->
+    <div class="mobile-sort-header">
+      <div class="results-count" *ngIf="showItemCount">
+        <span class="count-text">{{ itemsRange }}</span>
+      </div>
+      <button class="mobile-sort-btn" 
+              (click)="toggleMobileSort()"
+              [disabled]="loading"
+              type="button">
+        <i class="fas fa-sort"></i>
+        <span>Sort</span>
+      </button>
+    </div>
+
+    <!-- Mobile Sort Panel -->
+    <div class="mobile-sort-panel" [class.show]="showMobileSort">
+      <div class="mobile-sort-header-panel">
+        <h3>Sort Products</h3>
+        <button class="close-btn" (click)="closeMobileSort()" type="button">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="mobile-sort-options">
+        <div class="mobile-sort-item" 
+             *ngFor="let option of sortOptions; trackBy: trackByValue"
+             [class.active]="isSortActive(option)"
+             (click)="onSortChange(option.value); closeMobileSort()">
+          <div class="item-content">
+            <i class="fas" [ngClass]="getSortIconClass(option)"></i>
+            <div class="item-text">
+              <span class="item-label">{{ option.label }}</span>
+              <span class="item-description" *ngIf="option.description">
+                {{ option.description }}
+              </span>
+            </div>
+            <i class="fas fa-check check-icon" *ngIf="isSortActive(option)"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile View Options -->
+      <div class="mobile-view-options" *ngIf="showViewOptions">
+        <h4>View</h4>
+        <div class="mobile-view-buttons">
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  [class.active]="currentView === 'grid'"
+                  (click)="onViewChange('grid')">
+            <i class="fas fa-th"></i>
+            <span>Grid</span>
+          </button>
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  [class.active]="currentView === 'list'"
+                  (click)="onViewChange('list')">
+            <i class="fas fa-list"></i>
+            <span>List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Items Per Page - FIXED VERSION -->
+      <div class="mobile-per-page-options" *ngIf="showPerPageOptions">
+        <h4>Items per page</h4>
+        <div class="mobile-per-page-buttons">
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  *ngFor="let option of itemsPerPageOptions; trackBy: trackByNumber"
+                  [class.active]="(itemsPerPage ?? 12) === option"
+                  (click)="onItemsPerPageChange(option); closeMobileSort()">
+            {{ option }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Sort Overlay -->
+    <div class="mobile-sort-overlay" 
+         [class.show]="showMobileSort"
+         (click)="closeMobileSort()"></div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="sort-loading" *ngIf="loading">
+    <div class="spinner-border spinner-border-sm" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+</div>

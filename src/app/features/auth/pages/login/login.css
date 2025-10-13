@@ -1,0 +1,167 @@
+/* ===== Background & Container ===== */
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+/* ===== Card Styling ===== */
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 35px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.login-header .logo {
+  height: 65px;
+  object-fit: contain;
+  animation: floatIn 1s ease-in-out;
+}
+
+.login-header h2 {
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.login-header .subtitle {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* ===== Inputs & Form ===== */
+.input-group-text {
+  background: #f1f1f1;
+  border: 1.5px solid #ddd;
+  border-right: none;
+  color: #666;
+}
+
+.form-control {
+  border: 1.5px solid #ddd;
+  padding: 10px;
+  border-left: none;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #6a5acd;
+  box-shadow: 0 0 6px rgba(106, 90, 205, 0.3);
+  outline: none;
+}
+
+/* ===== Button ===== */
+.btn-primary {
+  background-color: #6a5acd;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #5b4fc0;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  background-color: #b0aee6;
+  cursor: not-allowed;
+}
+
+/* ===== Spinner ===== */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  animation: spin 1s linear infinite;
+}
+
+/* ===== Feedback ===== */
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.alert-danger {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ===== Forgot Password & Footer ===== */
+.forgot-password {
+  color: #6a5acd;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  color: #4e3fb5;
+}
+
+.login-footer a {
+  color: #6a5acd;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

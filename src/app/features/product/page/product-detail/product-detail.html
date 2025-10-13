@@ -1,0 +1,149 @@
+<div class="container my-5 product-detail-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner mb-3"></div>
+    <p class="text-muted">Loading product details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="text-center py-5">
+    <div class="alert-danger">{{ error }}</div>
+    <button class="btn btn-primary" (click)="router.navigate(['/products-list'])">Back to Products</button>
+  </div>
+
+  <!-- Product Content -->
+  <div *ngIf="!loading && !error">
+    <div *ngIf="product$ | async as product; else noProduct">
+      <div class="row">
+        <!-- Product Images -->
+        <div class="col-md-5 mb-4">
+          <div class="image-gallery">
+            <div class="main-image-wrapper">
+              <img [src]="productImages[currentImageIndex]" [alt]="product.name" 
+                   (error)="productImages[currentImageIndex]='/assets/defaultimg.jpg'" />
+              
+              <!-- Carousel Controls -->
+              <button class="carousel-control prev" (click)="prevImage()" *ngIf="productImages.length > 1">
+                <i class="fa fa-chevron-left"></i>
+              </button>
+              <button class="carousel-control next" (click)="nextImage()" *ngIf="productImages.length > 1">
+                <i class="fa fa-chevron-right"></i>
+              </button>
+            </div>
+            
+            <!-- Thumbnails -->
+            <div class="thumbnail-container">
+              <img *ngFor="let img of productImages; let i = index"
+                   [src]="img"
+                   [alt]="product.name + ' ' + (i + 1)"
+                   class="product-thumb"
+                   [class.active]="i === currentImageIndex"
+                   (click)="currentImageIndex = i" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-7 product-info">
+          <h1 class="product-title">{{ product.name }}</h1>
+
+          <!-- Price Section -->
+          <div class="price-section">
+            <div class="d-flex align-items-center flex-wrap">
+              <span class="current-price">${{ product.discountPrice || product.price | number:'1.2-2' }}</span>
+              <span class="currency-price">៛{{ (product.discountPrice || product.price) * 4100 | number:'1.0-0' }}</span>
+              <span *ngIf="product.discountPercentage > 0" class="original-price">
+                ${{ product.originalPrice | number:'1.2-2' }}
+              </span>
+            </div>
+            <span *ngIf="product.discountPercentage > 0" class="discount-badge">
+              {{ product.discountPercentage }}% OFF
+            </span>
+          </div>
+
+          <!-- Description -->
+          <div class="product-description">
+            {{ product.description }}
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="quantity-selector">
+            <span class="quantity-label">Quantity:</span>
+            <div class="quantity-controls">
+              <button class="quantity-btn" (click)="decreaseQuantity()" [disabled]="quantity <= 1">−</button>
+              <input type="number" class="quantity-input" [(ngModel)]="quantity" min="1" [max]="getMaxStock(product)">
+              <button class="quantity-btn" (click)="increaseQuantity()" [disabled]="quantity >= getMaxStock(product)">+</button>
+            </div>
+            <span class="stock-info" [class.in-stock]="(product.stock || 0) > 0" [class.out-of-stock]="(product.stock || 0) === 0">
+              {{ (product.stock || 0) > 0 ? (product.stock + ' in stock') : 'Out of stock' }}
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn-add-cart" (click)="addToCart()">
+              <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+            </button>
+            <button class="btn-wishlist" [class.active]="inWishlist" (click)="inWishlist ? removeFromWishlist() : addToWishlist()">
+              <i class="fas fa-heart me-2"></i> {{ inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist' }}
+            </button>
+          </div>
+
+          <!-- Product Meta -->
+          <div class="product-meta">
+            <div class="meta-item">
+              <span class="meta-label">Category:</span>
+              <span class="meta-value">{{ product.category?.name || 'N/A' }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">SKU:</span>
+              <span class="meta-value">{{ product.sku || 'N/A' }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Brand:</span>
+              <span class="meta-value">{{ product.brand || 'N/A' }}</span>
+            </div>
+          </div>
+
+          <!-- Product Features -->
+          <div class="product-features">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-truck"></i>
+              </div>
+              <div>
+                <strong>Free Delivery</strong>
+                <p class="mb-0 text-muted">Free shipping on orders over $50</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div>
+                <strong>Secure Payment</strong>
+                <p class="mb-0 text-muted">100% secure payment process</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <i class="fas fa-undo"></i>
+              </div>
+              <div>
+                <strong>Easy Returns</strong>
+                <p class="mb-0 text-muted">30 days return policy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noProduct>
+      <div class="text-center py-5">
+        <h2>Product Not Found</h2>
+        <p>The product you're looking for doesn't exist or has been removed.</p>
+        <button class="btn btn-primary" (click)="router.navigate(['/products-list'])">Browse Products</button>
+      </div>
+    </ng-template>
+  </div>
+</div>

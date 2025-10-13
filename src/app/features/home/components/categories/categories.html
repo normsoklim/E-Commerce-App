@@ -1,0 +1,52 @@
+<div class="container my-5 categories-container">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="sr-only">Loading categories...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger text-center fade-in" role="alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- Categories Grid -->
+  <div *ngIf="!loading && !error && categories.length > 0" class="row g-4 justify-content-center">
+    <div *ngFor="let category of categories; let i = index" class="col-6 col-md-4 col-lg-3">
+      <div
+        class="category-card card border-0 shadow-sm overflow-hidden fade-in"
+        [style.animation-delay]="(i * 0.1) + 's'"
+        (click)="navigateToCategory(category)"
+        role="button"
+        tabindex="0"
+        (keyup.enter)="navigateToCategory(category)"
+        (keyup.space)="navigateToCategory(category)"
+      >
+        <!-- Category Image -->
+        <img
+          [src]="category.image || 'assets/images/category-placeholder.jpg'"
+          [alt]="category.name"
+          class="category-image"
+          onerror="this.src='assets/images/category-placeholder.jpg'"
+        />
+
+        <!-- Overlay -->
+        <div class="category-overlay d-flex flex-column justify-content-center align-items-center text-center">
+          <h5 class="category-title">{{ category.name }}</h5>
+          <p class="category-count mb-0">
+            {{ category.count || 0 }} {{ (category.count === 1 ? 'product' : 'products') }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No categories -->
+  <div *ngIf="!loading && categories.length === 0" class="text-center my-5 fade-in">
+    <div class="py-5">
+      <i class="fas fa-folder-open text-muted mb-3" style="font-size: 3rem;"></i>
+      <p class="text-muted fs-5">No categories available.</p>
+    </div>
+  </div>
+</div>

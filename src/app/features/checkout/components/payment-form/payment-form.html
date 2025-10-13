@@ -1,0 +1,113 @@
+<!-- payment-form.component.html -->
+<div class="payment-form">
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+    <div class="form-section">
+      <h4>Payment Information</h4>
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input 
+          id="cardNumber" 
+          type="text" 
+          formControlName="cardNumber" 
+          class="form-control" 
+          [ngClass]="{ 'is-invalid': cardNumber.invalid && cardNumber.touched }"
+          placeholder="1234567890123456"
+          maxlength="16"
+        >
+        <div *ngIf="cardNumber.invalid && cardNumber.touched" class="invalid-feedback">
+          <div *ngIf="cardNumber.errors?.['required']">Card number is required</div>
+          <div *ngIf="cardNumber.errors?.['pattern']">Please enter a valid 16-digit card number</div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="cardName">Name on Card</label>
+        <input 
+          id="cardName" 
+          type="text" 
+          formControlName="cardName" 
+          class="form-control" 
+          [ngClass]="{ 'is-invalid': cardName.invalid && cardName.touched }"
+          placeholder="John Doe"
+        >
+        <div *ngIf="cardName.invalid && cardName.touched" class="invalid-feedback">
+          <div *ngIf="cardName.errors?.['required']">Name on card is required</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-section">
+      <h4>Expiration Date</h4>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="expiryMonth">Month</label>
+          <select 
+            id="expiryMonth" 
+            formControlName="expiryMonth" 
+            class="form-control" 
+            [ngClass]="{ 'is-invalid': expiryMonth.invalid && expiryMonth.touched }"
+          >
+            <option value="">Month</option>
+            <option *ngFor="let month of getMonths()" [value]="month < 10 ? '0' + month : month">
+              {{ month < 10 ? '0' + month : month }}
+            </option>
+          </select>
+          <div *ngIf="expiryMonth.invalid && expiryMonth.touched" class="invalid-feedback">
+            <div *ngIf="expiryMonth.errors?.['required']">Month is required</div>
+          </div>
+        </div>
+        
+        <div class="form-group col-md-6">
+          <label for="expiryYear">Year</label>
+          <select 
+            id="expiryYear" 
+            formControlName="expiryYear" 
+            class="form-control" 
+            [ngClass]="{ 'is-invalid': expiryYear.invalid && expiryYear.touched }"
+          >
+            <option value="">Year</option>
+            <option *ngFor="let year of getYears()" [value]="year">
+              {{ year }}
+            </option>
+          </select>
+          <div *ngIf="expiryYear.invalid && expiryYear.touched" class="invalid-feedback">
+            <div *ngIf="expiryYear.errors?.['required']">Year is required</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input 
+          id="cvv" 
+          type="text" 
+          formControlName="cvv" 
+          class="form-control" 
+          [ngClass]="{ 'is-invalid': cvv.invalid && cvv.touched }"
+          placeholder="123"
+          maxlength="4"
+        >
+        <div *ngIf="cvv.invalid && cvv.touched" class="invalid-feedback">
+          <div *ngIf="cvv.errors?.['required']">CVV is required</div>
+          <div *ngIf="cvv.errors?.['pattern']">Please enter a valid CVV</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <div class="custom-checkbox">
+        <input 
+          type="checkbox" 
+          id="savePayment" 
+          formControlName="savePayment"
+        >
+        <label for="savePayment">Save this payment method for future purchases</label>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline-secondary" (click)="onBack()">Back to Shipping</button>
+      <button type="submit" class="btn btn-primary">Continue to Review</button>
+    </div>
+  </form>
+</div>

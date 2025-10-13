@@ -1,0 +1,108 @@
+<div class="container py-4 profile-container">
+  <div class="row">
+    <!-- Sidebar with Avatar -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <div class="profile-avatar mb-3">
+            <img [src]="currentUser?.avatar|| 'assets/images/default-avatar.png'" alt="Profile Avatar"
+              class="rounded-circle img-thumbnail" width="200" height="200" object-fit="contain">
+          </div>
+          <h5 class="fw-bold mb-1">{{ currentUser?.name }}</h5>
+          <p class="text-muted small mb-3">{{ currentUser?.email }}</p>
+
+          <!-- Upload New Avatar -->
+          <div>
+            <input type="file" hidden #avatarInput (change)="onAvatarChange($event)">
+            <button type="button" (click)="avatarInput.click()">Change Avatar
+              <i class="fas fa-camera"></i> Change Photo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Form -->
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white">
+          <h4 class="mb-0">My Profile</h4>
+        </div>
+        <div class="card-body">
+
+          <!-- Success Alert -->
+          <div *ngIf="success" class="alert alert-success alert-dismissible fade show">
+            <strong>Success!</strong> Your profile has been updated.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <!-- Error Alert -->
+          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+            <strong>Error!</strong> {{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" formControlName="fullName" id="fullName" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && f['fullName'].errors }" />
+                <div *ngIf="submitted && f['fullName'].errors" class="invalid-feedback">
+                  Full Name is required
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" formControlName="email" id="email" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" />
+                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                  Valid Email is required
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="tel" formControlName="phone" id="phone" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && f['phone'].errors }" />
+                <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback">
+                  <div *ngIf="f['phone'].errors['required']">Phone is required</div>
+                  <div *ngIf="f['phone'].errors['pattern']">Enter a valid phone number</div>
+                </div>
+              </div>
+
+
+              <div class="col-md-6 mb-3">
+                <label for="address" class="form-label">Address</label>
+                <textarea formControlName="address" id="address" rows="3" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && f['address'].errors }"></textarea>
+                <div *ngIf="submitted && f['address'].errors" class="invalid-feedback">
+                  Address is required
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-3">
+              <button type="submit" class="btn btn-primary" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+                Save Changes
+              </button>
+              <a routerLink="/dashboard" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Change Password Section -->
+      <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-white">
+          <h4 class="mb-0">Security</h4>
+        </div>
+        <div class="card-body">
+          <app-change-password></app-change-password>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

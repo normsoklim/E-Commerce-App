@@ -1,0 +1,125 @@
+<!-- dashboard.component.html -->
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Admin Dashboard</h1>
+      <div class="user-info">
+        <span>Welcome, {{ currentUser?.name || currentUser?.email }}</span>
+        <button (click)="logout()" class="btn btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon users">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ adminStats.totalUsers }}</h3>
+          <p>Total Users</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orders">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ adminStats.totalOrders }}</h3>
+          <p>Total Orders</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon revenue">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="stat-info">
+          <h3>${{ adminStats.totalRevenue.toFixed(2) }}</h3>
+          <p>Total Revenue</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ adminStats.pendingOrders }}</h3>
+          <p>Pending Orders</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-sections">
+      <div class="section recent-orders">
+        <h2>Recent Orders</h2>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-001</td>
+                <td>John Doe</td>
+                <td>2023-05-15</td>
+                <td>$125.99</td>
+                <td><span class="status completed">Completed</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-002</td>
+                <td>Jane Smith</td>
+                <td>2023-05-16</td>
+                <td>$89.50</td>
+                <td><span class="status pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-003</td>
+                <td>Bob Johnson</td>
+                <td>2023-05-17</td>
+                <td>$210.75</td>
+                <td><span class="status processing">Processing</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section top-products">
+        <h2>Top Products</h2>
+        <div class="product-list">
+          <div class="product-item">
+            <div class="product-info">
+              <h4>Premium Headphones</h4>
+              <p>Sold: 245 units</p>
+            </div>
+            <div class="product-revenue">$12,250.00</div>
+          </div>
+          <div class="product-item">
+            <div class="product-info">
+              <h4>Wireless Mouse</h4>
+              <p>Sold: 189 units</p>
+            </div>
+            <div class="product-revenue">$5,670.00</div>
+          </div>
+          <div class="product-item">
+            <div class="product-info">
+              <h4>Mechanical Keyboard</h4>
+              <p>Sold: 142 units</p>
+            </div>
+            <div class="product-revenue">$9,940.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

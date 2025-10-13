@@ -1,0 +1,42 @@
+.sidebar {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.sidebar h5 {
+  color: #343a40;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 8px;
+}
+
+.sidebar a:hover {
+  color: #007bff !important;
+  font-weight: 500;
+}
+
+.form-check-input:checked {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    margin-bottom: 20px;
+    position: relative;
+    top: 0;
+  }
+}

@@ -1,0 +1,138 @@
+<div class="product-pagination" 
+     [class.pagination-sm]="size === 'sm'"
+     [class.pagination-lg]="size === 'lg'"
+     [class.justify-content-start]="align === 'start'"
+     [class.justify-content-center]="align === 'center'"
+     [class.justify-content-end]="align === 'end'"
+     [class.loading]="loading"
+     [class.disabled]="disabled">
+
+  <!-- Items Info -->
+  <div class="pagination-info" *ngIf="showItemsInfo">
+    <span class="items-range">{{ itemsRange }}</span>
+    <span class="page-info">{{ getPageInfoText() }}</span>
+  </div>
+
+  <!-- Page Size Selector -->
+  <div class="page-size-selector" *ngIf="responsive">
+    <div class="dropdown" [class.show]="showPageSizeSelector">
+      <button class="btn btn-outline-secondary dropdown-toggle" 
+              type="button"
+              (click)="togglePageSizeSelector()"
+              [disabled]="disabled || loading">
+        <i class="fas fa-list"></i>
+        <span>{{ pagination.itemsPerPage }}</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="dropdown-menu" [class.show]="showPageSizeSelector">
+        <div class="dropdown-header">Items per page</div>
+        <a class="dropdown-item" 
+           *ngFor="let size of pageSizeOptions; trackBy: trackByPageSize"
+           [class.active]="size === pagination.itemsPerPage"
+           (click)="changePageSize(size)">
+          {{ size }}
+          <i class="fas fa-check ms-auto" *ngIf="size === pagination.itemsPerPage"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Navigation -->
+  <nav aria-label="Product pagination">
+    <ul class="pagination">
+      <!-- First Page -->
+      <li class="page-item" [class]="getNavigationButtonClass('first')" *ngIf="showFirstLast">
+        <a class="page-link" 
+           href="javascript:void(0)"
+           (click)="goToFirstPage()"
+           (keydown)="onNavigationKeydown($event, 'first')"
+           [attr.aria-label]="'Go to first page'"
+           [attr.aria-disabled]="isFirstPage || disabled || loading">
+          <i class="fas fa-angle-double-left"></i>
+          <span class="d-none d-md-inline">First</span>
+        </a>
+      </li>
+
+      <!-- Previous Page -->
+      <li class="page-item" [class]="getNavigationButtonClass('prev')" *ngIf="showPrevNext">
+        <a class="page-link" 
+           href="javascript:void(0)"
+           (click)="goToPrevPage()"
+           (keydown)="onNavigationKeydown($event, 'prev')"
+           [attr.aria-label]="'Go to previous page'"
+           [attr.aria-disabled]="!hasPrevPage || disabled || loading">
+          <i class="fas fa-angle-left"></i>
+          <span class="d-none d-md-inline">Previous</span>
+        </a>
+      </li>
+
+      <!-- Page Numbers -->
+      <li class="page-item" 
+          *ngFor="let page of visiblePages; trackBy: trackByPage"
+          [class]="getPageButtonClass(page)">
+        <a class="page-link" 
+           href="javascript:void(0)"
+           *ngIf="typeof page === 'number'"
+           (click)="goToPage(page)"
+           (keydown)="onPageKeydown($event, page)"
+           [attr.aria-label]="getAriaLabel(page)"
+           [attr.aria-current]="getAriaCurrent(page)">
+          {{ page }}
+        </a>
+        <span class="page-link" 
+              *ngIf="typeof page === 'string'"
+              [attr.aria-label]="getAriaLabel(page)">
+          {{ ellipsisText }}
+        </span>
+      </li>
+
+      <!-- Next Page -->
+      <li class="page-item" [class]="getNavigationButtonClass('next')" *ngIf="showPrevNext">
+        <a class="page-link" 
+           href="javascript:void(0)"
+           (click)="goToNextPage()"
+           (keydown)="onNavigationKeydown($event, 'next')"
+           [attr.aria-label]="'Go to next page'"
+           [attr.aria-disabled]="!hasNextPage || disabled || loading">
+          <span class="d-none d-md-inline">Next</span>
+          <i class="fas fa-angle-right"></i>
+        </a>
+      </li>
+
+      <!-- Last Page -->
+      <li class="page-item" [class]="getNavigationButtonClass('last')" *ngIf="showFirstLast">
+        <a class="page-link" 
+           href="javascript:void(0)"
+           (click)="goToLastPage()"
+           (keydown)="onNavigationKeydown($event, 'last')"
+           [attr.aria-label]="'Go to last page'"
+           [attr.aria-disabled]="isLastPage || disabled || loading">
+          <span class="d-none d-md-inline">Last</span>
+          <i class="fas fa-angle-double-right"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Jump to Page (Mobile) - FIXED VERSION -->
+  <div class="jump-to-page d-lg-none" *ngIf="responsive && pagination.totalPages > 7">
+    <div class="input-group">
+      <span class="input-group-text">Page</span>
+      <input type="number" 
+             class="form-control" 
+             [value]="pagination.currentPage"
+             [min]="1"
+             [max]="pagination.totalPages"
+             (change)="jumpToPage(+$event.target.value)"
+             [disabled]="disabled || loading">
+      <span class="input-group-text">of {{ pagination.totalPages }}</span>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="pagination-loading" *ngIf="loading">
+    <div class="spinner-border spinner-border-sm" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+</div>

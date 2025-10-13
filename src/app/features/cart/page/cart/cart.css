@@ -1,0 +1,64 @@
+/* --- Animations --- */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.zoom-in {
+  animation: zoomIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Cart Styling --- */
+.cart-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.cart-item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cart-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.cart-img {
+  border-radius: 10px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.quantity-control button {
+  width: 35px;
+}
+
+.cart-actions button {
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .cart-item {
+    text-align: center;
+  }
+
+  .cart-item .col-md-2,
+  .cart-item .col-md-4 {
+    margin-bottom: 10px;
+  }
+
+  .quantity-control {
+    justify-content: center;
+  }
+}

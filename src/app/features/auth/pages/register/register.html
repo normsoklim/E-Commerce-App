@@ -1,0 +1,109 @@
+<div class="register-container">
+  <div class="register-card animate-fade-in">
+    <div class="register-header">
+      <div class="logo-container">
+        <img src="/assets/add.png" alt="E-commerce App Logo" />
+      </div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Join us today and start shopping</p>
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success animate-slide-down">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger animate-slide-down">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <div class="input-group">
+          <i class="fas fa-user input-icon"></i>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="John Doe"
+            [ngClass]="{ 'is-invalid': submitted && registerForm.controls['name'].errors }"
+          />
+        </div>
+        <div *ngIf="submitted && registerForm.controls['name'].errors" class="invalid-feedback">
+          <div *ngIf="registerForm.controls['name'].errors?.['required']">Name is required</div>
+          <div *ngIf="registerForm.controls['name'].errors?.['minlength']">Minimum 2 characters</div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-group">
+          <i class="fas fa-envelope input-icon"></i>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="your@email.com"
+            [ngClass]="{ 'is-invalid': submitted && registerForm.controls['email'].errors }"
+          />
+        </div>
+        <div *ngIf="submitted && registerForm.controls['email'].errors" class="invalid-feedback">
+          <div *ngIf="registerForm.controls['email'].errors?.['required']">Email is required</div>
+          <div *ngIf="registerForm.controls['email'].errors?.['email']">Invalid email address</div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            [ngClass]="{ 'is-invalid': submitted && registerForm.controls['password'].errors }"
+          />
+        </div>
+        <div *ngIf="submitted && registerForm.controls['password'].errors" class="invalid-feedback">
+          <div *ngIf="registerForm.controls['password'].errors?.['required']">Password is required</div>
+          <div *ngIf="registerForm.controls['password'].errors?.['minlength']">Min 6 characters</div>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="••••••••"
+            [ngClass]="{ 'is-invalid': submitted && registerForm.controls['confirmPassword'].errors }"
+          />
+        </div>
+        <div *ngIf="submitted && registerForm.controls['confirmPassword'].errors" class="invalid-feedback">
+          <div *ngIf="registerForm.controls['confirmPassword'].errors?.['required']">Please confirm password</div>
+          <div *ngIf="registerForm.controls['confirmPassword'].errors?.['passwordMismatch']">Passwords do not match</div>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="form-group">
+        <button type="submit" [disabled]="registerForm.invalid || isLoading">
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="register-footer">
+      <p>Already have an account? <a routerLink="/auth">Sign in</a></p>
+    </div>
+  </div>
+</div>

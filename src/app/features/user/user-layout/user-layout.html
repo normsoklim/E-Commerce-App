@@ -1,0 +1,58 @@
+<div class="user-dashboard">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 sidebar">
+        <div class="user-profile">
+          <div class="profile-avatar">
+            <img src="/assets/userlogo.png" alt="User Avatar">
+          </div>
+          <h4>Norm Soklim</h4>
+          <p class="text-muted">soklim106@gmail.com</p>
+        </div>
+        
+        <nav class="user-nav">
+          <ul class="nav flex-column">
+            <li class="nav-item" style="cursor: pointer;">
+              <a class="nav-link" 
+                 [class.active]="activeTab === 'orders'" 
+                 (click)="setActiveTab('orders')"
+                 routerLink="orders">
+                <i class="fas fa-shopping-bag me-2"></i> My Orders
+              </a>
+            </li>
+            <li class="nav-item" style="cursor: pointer;">
+              <a class="nav-link" 
+                 [class.active]="activeTab === 'wishlist'" 
+                 (click)="setActiveTab('wishlist')"
+                 routerLink="/wishlist">
+                <i class="fas wfa-heart me-2"></i> Wishlist
+              </a>
+            </li>
+            <li class="nav-item" style="cursor: pointer;">
+              <a class="nav-link" 
+                 [class.active]="activeTab === 'settings'" 
+                 (click)="setActiveTab('settings')"
+                 routerLink="account-settings">
+                <i class="fas fa-cog me-2"></i> Account Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="col-md-9 col-lg-10 main-content">
+        <div class="content-header">
+          <h2 *ngIf="activeTab === 'orders'">My Orders</h2>
+          <h2 *ngIf="activeTab === 'wishlist'">My Wishlist</h2>
+          <h2 *ngIf="activeTab === 'settings'">Account Settings</h2>
+        </div>
+        
+        <div class="content-body" @fadeIn>
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

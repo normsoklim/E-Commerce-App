@@ -1,0 +1,6 @@
+<span *ngIf="timeLeft; else expired">
+      {{ timeLeft }}
+    </span>
+    <ng-template #expired>
+      <span class="text-danger">Expired</span>
+    </ng-template>

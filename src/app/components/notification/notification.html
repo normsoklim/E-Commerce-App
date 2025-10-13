@@ -1,0 +1,21 @@
+<div class="notification-container">
+  <div 
+    *ngFor="let notification of notifications" 
+    class="alert alert-dismissible fade show notification"
+    [ngClass]="getNotificationClass(notification.type)"
+    role="alert"
+  >
+    <div class="d-flex align-items-center">
+      <i [ngClass]="getNotificationIcon(notification.type)"></i>
+      <span class="notification-message">{{ notification.message }}</span>
+      <button 
+        *ngIf="notification.dismissible"
+        type="button" 
+        class="close ml-auto" 
+        (click)="removeNotification(notification.id)"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </div>
+</div>

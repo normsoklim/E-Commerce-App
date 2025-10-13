@@ -1,0 +1,63 @@
+/* Fade-in animation */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-in-out;
+}
+
+/* Dialog card style */
+.login-dialog {
+  padding: 2rem;
+  border-radius: 0.5rem;          /* ✅ Updated from 5px to 0.5rem (~8px) */
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  max-width: 400px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Title */
+.dialog-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Form fields */
+.mat-form-field {
+  --mdc-outlined-text-field-container-radius: 0.5rem; /* ✅ consistent */
+}
+
+/* Buttons */
+button.mat-flat-button {
+  border-radius: 0.5rem;          /* ✅ consistent */
+  padding: 0.5rem 1.25rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+button.mat-flat-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(25, 118, 210, 0.3);
+}
+
+button.mat-stroked-button {
+  border-radius: 0.5rem;          /* ✅ consistent */
+  transition: all 0.3s ease;
+}
+
+button.mat-stroked-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Error message */
+.text-danger {
+  color: #e53e3e;
+  font-size: 0.875rem;
+}

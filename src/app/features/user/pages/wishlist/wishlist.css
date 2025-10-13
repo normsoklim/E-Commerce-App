@@ -1,0 +1,409 @@
+/* Wishlist Page Container */
+.wishlist-page {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+  min-height: 100vh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Page Header */
+.wishlist-header h1 {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.wishlist-header p {
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+/* Summary Cards */
+.summary-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #2ecc71, #e74c3c, #f39c12);
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.summary-icon {
+  font-size: 2rem;
+  color: #3498db;
+}
+
+.summary-card h5 {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+.summary-card p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Currency Summary Cards */
+.currency-summary .summary-card {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+}
+
+.currency-summary .summary-card.text-white .summary-icon i {
+  color: white !important;
+}
+
+.currency-summary .summary-card.text-white h5,
+.currency-summary .summary-card.text-white p {
+  color: white;
+}
+
+.currency-summary .summary-card.bg-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+}
+
+/* Wishlist Item Cards */
+.wishlist-item-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  position: relative;
+  border: none;
+}
+
+.wishlist-item-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Image */
+.card-img-top {
+  transition: transform 0.4s ease;
+  background-color: #f8f9fa;
+}
+
+.wishlist-item-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Discount Badge */
+.discount-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+
+/* Card Actions */
+.card-actions {
+  z-index: 10;
+}
+
+.card-actions button {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-actions button:hover {
+  background: white !important;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Card Title */
+.card-title {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  height: 2.5rem;
+  overflow: hidden;
+}
+
+/* Rating */
+.rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rating i {
+  font-size: 0.9rem;
+  margin-right: 1px;
+  transition: transform 0.2s ease;
+}
+
+.rating i:hover {
+  transform: scale(1.2);
+}
+
+.text-sm {
+  font-size: 0.85rem;
+}
+
+/* Price Section */
+.price-section {
+  padding: 0.5rem 0;
+}
+
+.current-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+.original-price {
+  font-size: 1rem;
+  color: #95a5a6;
+  text-decoration: line-through;
+}
+
+/* Action Buttons */
+.wishlist-item-card .btn {
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+}
+
+.wishlist-item-card .btn-primary {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.wishlist-item-card .btn-primary:hover {
+  background: linear-gradient(135deg, #2980b9 0%, #2573a7 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.4);
+}
+
+.wishlist-item-card .btn-outline-secondary {
+  border-color: #6c757d;
+  color: #495057;
+  background: transparent;
+}
+
+.wishlist-item-card .btn-outline-secondary:hover {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+/* Empty Wishlist */
+.empty-wishlist {
+  background: white;
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px dashed #e9ecef;
+}
+
+.empty-wishlist .empty-icon i {
+  transition: transform 0.4s ease;
+}
+
+.empty-wishlist:hover .empty-icon i {
+  transform: scale(1.1);
+}
+
+.empty-wishlist h3 {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.empty-wishlist p {
+  color: #6c757d;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+}
+
+.empty-wishlist .btn {
+  background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+  transition: all 0.3s ease;
+}
+
+.empty-wishlist .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+}
+
+/* Wishlist Insights */
+.wishlist-insights h3 {
+  color: #2c3e50;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.wishlist-insights h3::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 3px;
+}
+
+.insight-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.insight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.insight-card h5 {
+  color: #2c3e50;
+  font-weight: 700;
+  position: relative;
+}
+
+.insight-card h5::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: #3498db;
+  border-radius: 2px;
+}
+
+/* Loading and Error States */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+}
+
+.alert {
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth Transitions */
+.transition-effect {
+  transition: all 0.3s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .wishlist-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .wishlist-header p {
+    font-size: 1rem;
+  }
+  
+  .summary-card {
+    margin-bottom: 1rem;
+  }
+  
+  .empty-wishlist {
+    padding: 2rem 1rem;
+  }
+  
+  .wishlist-item-card {
+    margin-bottom: 1.5rem;
+  }
+  
+  .current-price {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .wishlist-page {
+    padding: 1rem;
+  }
+  
+  .wishlist-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .wishlist-items-grid .col-sm-12 {
+    margin-bottom: 1rem;
+  }
+  
+  .card-actions button {
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .card-body {
+    padding: 1.25rem !important;
+  }
+}
+
+/* Animation for item cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wishlist-item-card {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered animation for cards */
+.wishlist-items-grid [class*="col-"]:nth-child(1) .wishlist-item-card { animation-delay: 0.1s; }
+.wishlist-items-grid [class*="col-"]:nth-child(2) .wishlist-item-card { animation-delay: 0.2s; }
+.wishlist-items-grid [class*="col-"]:nth-child(3) .wishlist-item-card { animation-delay: 0.3s; }
+.wishlist-items-grid [class*="col-"]:nth-child(4) .wishlist-item-card { animation-delay: 0.4s; }
+.wishlist-items-grid [class*="col-"]:nth-child(5) .wishlist-item-card { animation-delay: 0.5s; }
+.wishlist-items-grid [class*="col-"]:nth-child(6) .wishlist-item-card { animation-delay: 0.6s; }
+.wishlist-items-grid [class*="col-"]:nth-child(7) .wishlist-item-card { animation-delay: 0.7s; }
+.wishlist-items-grid [class*="col-"]:nth-child(8) .wishlist-item-card { animation-delay: 0.8s; }

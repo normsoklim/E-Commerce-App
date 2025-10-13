@@ -1,0 +1,468 @@
+<!-- checkout.component.html -->
+<div class="checkout-container">
+  <div class="container">
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-overlay">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Processing your order...</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <!-- Checkout Steps -->
+        <div class="checkout-steps">
+          <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+            <div class="step-number">1</div>
+            <div class="step-title">Shipping Information</div>
+          </div>
+          <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+            <div class="step-number">2</div>
+            <div class="step-title">Payment Method</div>
+          </div>
+          <div class="step" [class.active]="currentStep === 3" [class.completed]="currentStep > 3">
+            <div class="step-number">3</div>
+            <div class="step-title">Review Order</div>
+          </div>
+        </div>
+
+        <!-- Step Content -->
+        <div class="checkout-content">
+          <!-- Shipping Step -->
+          <div *ngIf="currentStep === 1" class="checkout-step">
+            <h3>Shipping Information</h3>
+
+            <form [formGroup]="checkoutForm" (ngSubmit)="onShippingSubmit()">
+              <div formGroupName="shippingAddress">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="firstName" class="form-label">First Name *</label>
+                      <input type="text" id="firstName" formControlName="firstName" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.firstName', 'required')"
+                        placeholder="Enter your first name">
+                      <div *ngIf="hasError('shippingAddress.firstName', 'required')" class="invalid-feedback">
+                        First name is required
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="lastName" class="form-label">Last Name *</label>
+                      <input type="text" id="lastName" formControlName="lastName" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.lastName', 'required')"
+                        placeholder="Enter your last name">
+                      <div *ngIf="hasError('shippingAddress.lastName', 'required')" class="invalid-feedback">
+                        Last name is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email" class="form-label">Email *</label>
+                  <input type="email" id="email" formControlName="email" class="form-control"
+                    [class.is-invalid]="hasError('shippingAddress.email', 'required') || hasError('shippingAddress.email', 'email')"
+                    placeholder="Enter your email">
+                  <div *ngIf="hasError('shippingAddress.email', 'required')" class="invalid-feedback">
+                    Email is required
+                  </div>
+                  <div *ngIf="hasError('shippingAddress.email', 'email')" class="invalid-feedback">
+                    Please enter a valid email
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="form-label">Phone Number *</label>
+                  <input type="tel" id="phone" formControlName="phone" class="form-control"
+                    [class.is-invalid]="hasError('shippingAddress.phone', 'required')"
+                    placeholder="Enter your phone number">
+                  <div *ngIf="hasError('shippingAddress.phone', 'required')" class="invalid-feedback">
+                    Phone number is required
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="address" class="form-label">Address *</label>
+                  <input type="text" id="address" formControlName="address" class="form-control"
+                    [class.is-invalid]="hasError('shippingAddress.address', 'required')"
+                    placeholder="Enter your street address">
+                  <div *ngIf="hasError('shippingAddress.address', 'required')" class="invalid-feedback">
+                    Address is required
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="city" class="form-label">City *</label>
+                      <input type="text" id="city" formControlName="city" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.city', 'required')" placeholder="Enter your city">
+                      <div *ngIf="hasError('shippingAddress.city', 'required')" class="invalid-feedback">
+                        City is required
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="province" class="form-label">Province *</label>
+                      <input type="text" id="province" formControlName="province" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.province', 'required')"
+                        placeholder="Enter your province">
+                      <div *ngIf="hasError('shippingAddress.province', 'required')" class="invalid-feedback">
+                        Province is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="postalCode" class="form-label">Postal Code *</label>
+                      <input type="text" id="postalCode" formControlName="postalCode" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.postalCode', 'required')"
+                        placeholder="Enter postal code">
+                      <div *ngIf="hasError('shippingAddress.postalCode', 'required')" class="invalid-feedback">
+                        Postal code is required
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="country" class="form-label">Country *</label>
+                      <select id="country" formControlName="country" class="form-control"
+                        [class.is-invalid]="hasError('shippingAddress.country', 'required')">
+                        <option value="">Select Country</option>
+                        <option value="Cambodia">Cambodia</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Vietnam">Vietnam</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      <div *ngIf="hasError('shippingAddress.country', 'required')" class="invalid-feedback">
+                        Country is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Billing Address Toggle -->
+              <div class="form-check mb-3">
+                <input type="checkbox" id="sameAsShipping" formControlName="sameAsShipping"
+                  (change)="onSameAsShippingChange()" class="form-check-input">
+                <label for="sameAsShipping" class="form-check-label">
+                  Billing address same as shipping address
+                </label>
+              </div>
+
+              <!-- Billing Address (Conditional) -->
+              <div *ngIf="!checkoutForm.get('sameAsShipping')?.value" formGroupName="billingAddress">
+                <h5>Billing Address</h5>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="billingFirstName" class="form-label">First Name *</label>
+                      <input type="text" id="billingFirstName" formControlName="firstName" class="form-control"
+                        [class.is-invalid]="hasError('billingAddress.firstName', 'required')"
+                        placeholder="Enter billing first name">
+                      <div *ngIf="hasError('billingAddress.firstName', 'required')" class="invalid-feedback">
+                        Billing first name is required
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="billingLastName" class="form-label">Last Name *</label>
+                      <input type="text" id="billingLastName" formControlName="lastName" class="form-control"
+                        [class.is-invalid]="hasError('billingAddress.lastName', 'required')"
+                        placeholder="Enter billing last name">
+                      <div *ngIf="hasError('billingAddress.lastName', 'required')" class="invalid-feedback">
+                        Billing last name is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="billingAddress" class="form-label">Billing Address *</label>
+                  <input type="text" id="billingAddress" formControlName="address" class="form-control"
+                    [class.is-invalid]="hasError('billingAddress.address', 'required')"
+                    placeholder="Enter billing address">
+                  <div *ngIf="hasError('billingAddress.address', 'required')" class="invalid-feedback">
+                    Billing address is required
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkout-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="loading">
+                  Continue to Payment
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm ms-2"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Payment Step -->
+          <div *ngIf="currentStep === 2" class="checkout-step">
+            <h3>Payment Method</h3>
+
+            <form [formGroup]="checkoutForm" (ngSubmit)="onPaymentSubmit()">
+              <div class="payment-methods">
+                <div class="payment-method-card" *ngFor="let method of paymentMethods">
+                  <label class="payment-method-label">
+                    <input type="radio" formControlName="paymentMethod" [value]="method.id"
+                      class="payment-method-radio">
+                    <div class="payment-method-content">
+                      <div class="payment-method-header">
+                        <div class="payment-icon">
+                          <i [class]="getPaymentIcon(method.id)"></i>
+                        </div>
+                        <div class="payment-info">
+                          <h5>{{ method.name }}</h5>
+                          <p>{{ method.description }}</p>
+                        </div>
+                      </div>
+                      <div class="payment-currencies" *ngIf="method.currencies">
+                        <span *ngFor="let currency of method.currencies" class="currency-badge">
+                          {{ currency }}
+                        </span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Credit Card Form (Conditional) -->
+              <div *ngIf="checkoutForm.get('paymentMethod')?.value === 'credit_card'" class="credit-card-form mt-4">
+                <h5>Credit Card Details</h5>
+                <div class="row">
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label for="cardNumber" class="form-label">Card Number</label>
+                      <input type="text" id="cardNumber" formControlName="cardNumber" class="form-control"
+                        placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="expiryDate" class="form-label">Expiry Date</label>
+                      <input type="text" id="expiryDate" formControlName="expiryDate" class="form-control"
+                        placeholder="MM/YY" maxlength="5">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="cvv" class="form-label">CVV</label>
+                      <input type="text" id="cvv" formControlName="cvv" class="form-control" placeholder="123"
+                        maxlength="3">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cardholderName" class="form-label">Cardholder Name</label>
+                  <input type="text" id="cardholderName" formControlName="cardholderName" class="form-control"
+                    placeholder="Enter cardholder name">
+                </div>
+              </div>
+
+              <div class="checkout-actions">
+                <button type="button" class="btn btn-outline-secondary" (click)="goToStep(1)">
+                  Back to Shipping
+                </button>
+                <button type="submit" class="btn btn-primary"
+                  [disabled]="loading || checkoutForm.get('paymentMethod')?.invalid">
+                  Review Order
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm ms-2"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Review Step -->
+          <!-- Review Step - Updated with getters -->
+          <div *ngIf="currentStep === 3" class="checkout-step">
+            <h3>Review Your Order</h3>
+
+            <div class="order-review">
+              <!-- Shipping Information -->
+              <div class="review-section">
+                <div class="review-header">
+                  <h4>Shipping Information</h4>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="goToStep(1)">Edit</button>
+                </div>
+                <div class="review-data">
+                  <p><strong>{{ shippingAddressData.firstName }} {{ shippingAddressData.lastName }}</strong></p>
+                  <p>{{ shippingAddressData.email }}</p>
+                  <p>{{ shippingAddressData.phone }}</p>
+                  <p>{{ shippingAddressData.address }}</p>
+                  <p>{{ shippingAddressData.city }}, {{ shippingAddressData.province }} {{
+                    shippingAddressData.postalCode }}</p>
+                  <p>{{ shippingAddressData.country }}</p>
+                </div>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="review-section">
+                <div class="review-header">
+                  <h4>Payment Method</h4>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="goToStep(2)">Edit</button>
+                </div>
+                <div class="review-data">
+                  <p><strong>{{ shippingAddress?.value?.firstName }} {{ shippingAddress?.value?.lastName }}</strong></p>
+                  <p>{{ shippingAddress?.value?.email }}</p>
+                  <p>{{ shippingAddress?.value?.phone }}</p>
+                  <p>{{ shippingAddress?.value?.address }}</p>
+                  <p>{{ shippingAddress?.value?.city }}, {{ shippingAddress?.value?.province }} {{
+                    shippingAddress?.value?.postalCode }}</p>
+                  <p>{{ shippingAddress?.value?.country }}</p>
+                </div>
+              </div>
+
+              <!-- Billing Address (if different from shipping) -->
+              <div *ngIf="!checkoutForm.get('sameAsShipping')?.value" class="review-section">
+                <div class="review-header">
+                  <h4>Billing Address</h4>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="goToStep(1)">Edit</button>
+                </div>
+                <div class="review-data">
+                  <p><strong>{{ billingAddressData.firstName }} {{ billingAddressData.lastName }}</strong></p>
+                  <p>{{ billingAddressData.address }}</p>
+                  <p>{{ billingAddressData.city }}, {{ billingAddressData.province }} {{ billingAddressData.postalCode
+                    }}</p>
+                  <p>{{ billingAddressData.country }}</p>
+                </div>
+              </div>
+
+              <!-- Rest of your order review content remains the same -->
+              <div class="review-section">
+                <h4>Order Items ({{ cartItems.length }})</h4>
+                <div class="order-items">
+                  <div *ngFor="let item of cartItems" class="order-item">
+                    <img [src]="item.image || '/assets/defaultimg.jpg'" [alt]="item.name" class="item-image">
+                    <div class="item-info">
+                      <div class="item-name">{{ item.name }}</div>
+                      <div class="item-details">
+                        <span class="item-quantity">Qty: {{ item.quantity }}</span>
+                        <span class="item-price">@ {{ item.price | currency:4100 }}</span>
+                      </div>
+                    </div>
+                    <div class="item-total">{{ (item.price * item.quantity) | currency:4100 }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Order Totals -->
+              <div class="order-totals">
+                <div class="total-row">
+                  <span>Subtotal:</span>
+                  <span>{{ subtotal | currency:4100 }}</span>
+                </div>
+                <div class="total-row">
+                  <span>Shipping:</span>
+                  <span>{{ shipping | currency:4100 }}</span>
+                </div>
+                <div class="total-row">
+                  <span>Tax (8%):</span>
+                  <span>{{ tax | currency:4100 }}</span>
+                </div>
+                <div class="total-row grand-total">
+                  <span>Total:</span>
+                  <span>{{ total | currency:4100 }}</span>
+                </div>
+              </div>
+
+              <!-- Terms and Conditions -->
+              <div class="terms-section">
+                <div class="form-check">
+                  <input type="checkbox" id="acceptTerms" class="form-check-input" [(ngModel)]="acceptTerms"
+                    [ngModelOptions]="{standalone: true}">
+                  <label for="acceptTerms" class="form-check-label">
+                    I agree to the <a href="/terms" target="_blank">Terms and Conditions</a> and
+                    <a href="/privacy" target="_blank">Privacy Policy</a>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Checkout Actions -->
+              <div class="checkout-actions">
+                <button type="button" class="btn btn-outline-secondary" (click)="goToStep(2)">
+                  Back to Payment
+                </button>
+                <button type="button" class="btn btn-primary btn-place-order" (click)="placeOrder()"
+                  [disabled]="loading || !acceptTerms">
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                  Place Order
+                </button>
+              </div>
+
+              <!-- Error Message -->
+              <div *ngIf="error" class="alert alert-danger mt-3">
+                {{ error }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="col-lg-4">
+        <div class="order-summary-sidebar">
+          <h3>Order Summary</h3>
+
+          <div class="summary-items">
+            <div *ngFor="let item of cartItems" class="summary-item">
+              <div class="item-image">
+                <img [src]="item.image || '/assets/defaultimg.jpg'" [alt]="item.name">
+                <span class="item-quantity-badge">{{ item.quantity }}</span>
+              </div>
+              <div class="item-info">
+                <div class="item-name">{{ item.name }}</div>
+                <div class="item-price">{{ (item.price * item.quantity) | currency:4100 }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-totals">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span>{{ subtotal | currency:4100 }}</span>
+            </div>
+            <div class="total-row">
+              <span>Shipping:</span>
+              <span>{{ shipping | currency:4100 }}</span>
+            </div>
+            <div class="total-row">
+              <span>Tax:</span>
+              <span>{{ tax | currency:4100 }}</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total:</span>
+              <span>{{ total | currency:4100 }}</span>
+            </div>
+          </div>
+
+          <!-- Security Badges -->
+          <div class="security-badges">
+            <div class="security-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Secure Payment</span>
+            </div>
+            <div class="security-item">
+              <i class="fas fa-lock"></i>
+              <span>SSL Encrypted</span>
+            </div>
+            <div class="security-item">
+              <i class="fas fa-undo"></i>
+              <span>Easy Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

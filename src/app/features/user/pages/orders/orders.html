@@ -1,0 +1,32 @@
+<div class="orders-container">
+  <div class="row">
+    <div class="col-12">
+      <div class="card order-card" *ngFor="let order of orders" @slideIn>
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-2">
+              <img [src]="order.image" class="img-fluid rounded" alt="Product">
+            </div>
+            <div class="col-md-4">
+              <h5 class="order-id">{{ order.id }}</h5>
+              <p class="order-date text-muted mb-1">{{ order.date }}</p>
+              <span class="badge" [ngClass]="{
+                'bg-success': order.status === 'Delivered',
+                'bg-primary': order.status === 'Shipped',
+                'bg-warning': order.status === 'Processing'
+              }">{{ order.status }}</span>
+            </div>
+            <div class="col-md-3">
+              <p class="mb-1">{{ order.items }} items</p>
+              <h5 class="order-total">${{ order.total }}</h5>
+            </div>
+            <div class="col-md-3 text-end">
+              <button class="btn btn-outline-primary btn-sm me-2" routerLink="/detail">View Details</button>
+              <button class="btn btn-primary btn-sm" *ngIf="order.status === 'Delivered'">Reorder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

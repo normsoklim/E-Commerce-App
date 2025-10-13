@@ -1,0 +1,47 @@
+<div class="featured-products">
+  <div class="container">
+    <!-- Carousel controls -->
+    <div class="section-controls mb-3">
+      <button class="nav-btn prev-btn" (click)="navigateFeatured('prev')" [disabled]="disablePrev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="nav-btn next-btn" (click)="navigateFeatured('next')" [disabled]="disableNext">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div *ngIf="loading" class="loading-container text-center my-4">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+      <p>Loading featured products...</p>
+    </div>
+
+    <!-- Error state -->
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+      <button class="btn btn-sm btn-outline-danger ml-2" (click)="loadFeaturedProducts()">Try Again</button>
+    </div>
+
+    <!-- Products grid -->
+    <div *ngIf="!loading && !error && displayedProducts.length > 0" class="products-grid">
+      <div class="row">
+        <div *ngFor="let product of displayedProducts" class="col-6 col-md-3 mb-4">
+          <app-product-card 
+            [product]="product" 
+            (addToCart)="addToCart(product)"
+            (addToWishlist)="addToWishlist(product)" 
+            (quickView)="showQuickView(product)">
+          </app-product-card>
+        </div>
+      </div>
+    </div>
+
+    <!-- No products message -->
+    <div *ngIf="!loading && !error && featuredProducts.length === 0" class="no-products text-center">
+      <h3>No featured products available</h3>
+      <p>Please check back later for new arrivals.</p>
+    </div>
+  </div>
+</div>

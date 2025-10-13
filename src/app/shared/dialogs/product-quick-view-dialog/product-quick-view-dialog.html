@@ -1,0 +1,88 @@
+<div class="product-quick-view-dialog modal-content animate-fade-in">
+    <div class="modal-header border-bottom-0 pb-0">
+        <h4 class="modal-title fw-bold text-dark">{{ product?.name || 'Product Name' }}</h4>
+        <img src="/assets/close (1).png" alt="" (click)="close()" type="button" style="height: 25px;object-fit: contain;">
+    </div>
+
+    <div class="modal-body pt-0">
+        <div class="row g-4">
+            <!-- Product Images Section -->
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="position-relative overflow-hidden rounded-3 shadow-sm product-image-container">
+                    <img [src]="productImages[currentImageIndex] || 'assets/defaultimg.jpg'" alt="{{ product?.name }}"
+                        class="img-fluid w-100 product-main-image rounded-3 transition-effect" />
+
+                    <!-- Carousel Navigation -->
+                    <button *ngIf="productImages.length > 1"
+                        class="carousel-nav-btn prev-btn position-absolute top-50 start-0 translate-middle-y bg-white rounded-circle shadow-sm border-0 p-2"
+                        (click)="prevImage()" aria-label="Previous image">
+                        <i class="fas fa-chevron-left text-dark"></i>
+                    </button>
+
+                    <button *ngIf="productImages.length > 1"
+                        class="carousel-nav-btn next-btn position-absolute top-50 end-0 translate-middle-y bg-white rounded-circle shadow-sm border-0 p-2"
+                        (click)="nextImage()" aria-label="Next image">
+                        <i class="fas fa-chevron-right text-dark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Details Section -->
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="product-details ps-lg-3 ps-md-3">
+                    <!-- Price -->
+                    <div class="price-section mb-3">
+                        <h3 class="price text-primary fw-bold mb-0">${{ product?.price | number:'1.2-2' }}</h3>
+                        <div class="rating mt-1 d-flex align-items-center gap-1">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-muted"></i>
+                            <span class="text-muted ms-2">(4.2)</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="description text-muted mb-4">{{ product?.description || 'No description available' }}</p>
+
+                    <!-- Product Info -->
+                    <div class="product-info mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="text-muted me-2">Availability:</span>
+                            <span class="text-success fw-semibold">In Stock</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="text-muted me-2">SKU:</span>
+                            <span class="text-dark">#{{ product?.id || '001' }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons d-grid gap-3 mt-4">
+                        <button
+                            class="btn btn-primary btn-lg d-flex align-items-center justify-content-center py-3 px-4 rounded-3 shadow-sm transition-effect"
+                            (click)="addToCart()">
+                            <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                        </button>
+
+                        <button
+                            class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center py-3 px-4 rounded-3 transition-effect"
+                            (click)="addToWishlist()">
+                            <i class="fas fa-heart me-2"></i> Add to Wishlist
+                        </button>
+                    </div>
+
+                    <!-- View Full Details Button -->
+                    <div class="mt-4 text-center">
+                        <a [routerLink]="['/products-list', product?._id || product?.id, 'detail']"
+                            class="btn btn-link text-decoration-none text-primary fw-semibold d-inline-flex align-items-center transition-effect"
+                            (click)="close()">
+                            <i class="fas fa-info-circle me-2"></i> View Full Product Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

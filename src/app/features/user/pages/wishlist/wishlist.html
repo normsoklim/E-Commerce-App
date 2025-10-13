@@ -1,0 +1,217 @@
+<div class="wishlist-page container py-5">
+  <!-- Page Header -->
+  <div class="wishlist-header text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary mb-3">My Wishlist</h1>
+    <p class="lead text-muted">Save items you love and easily move them to cart when ready</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center py-5 my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading your wishlist...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="alert alert-danger text-center py-4">
+    <p class="mb-3">{{ error }}</p>
+    <button (click)="loadWishlistItems()" class="btn btn-primary px-4 py-2">
+      <i class="fas fa-redo me-2"></i>Try Again
+    </button>
+  </div>
+
+  <!-- Wishlist Content -->
+  <ng-container *ngIf="wishlistItems$ | async as items">
+    <!-- Empty Wishlist -->
+    <div *ngIf="!loading && !error && items.length === 0" class="empty-wishlist text-center py-5">
+      <div class="empty-icon mb-4">
+        <i class="fas fa-heart text-muted" style="font-size: 5rem; opacity: 0.3;"></i>
+      </div>
+      <h3 class="text-muted mb-3">Your wishlist is empty</h3>
+      <p class="text-muted mb-4">Save items you love to your wishlist. Review them anytime and easily move them to cart.</p>
+      <a routerLink="/products-list" class="btn btn-primary btn-lg px-4 py-3 rounded-pill">
+        <i class="fas fa-shopping-bag me-2"></i>Browse Products
+      </a>
+    </div>
+
+    <!-- Wishlist with Items -->
+    <div *ngIf="!loading && !error && items.length > 0">
+      <!-- Summary Stats -->
+      <div class="wishlist-summary mb-4">
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-light">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-heart text-danger"></i>
+              </div>
+              <h5 class="mb-1">{{ items.length }}</h5>
+              <p class="text-muted mb-0">Items</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-light">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-tag text-success"></i>
+              </div>
+              <h5 class="mb-1">${{ (totalWishlistValue$ | async) | number:'1.2-2' }}</h5>
+              <p class="text-muted mb-0">Total Value</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-light">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-dollar-sign text-info"></i>
+              </div>
+              <h5 class="mb-1">${{ (totalSavings$ | async) | number:'1.2-2' }}</h5>
+              <p class="text-muted mb-0">Saved</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-light">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-percentage text-warning"></i>
+              </div>
+              <h5 class="mb-1">{{ (totalDiscount$ | async) | number:'1.2-2' }}%</h5>
+              <p class="text-muted mb-0">Avg Discount</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Currency Summary -->
+      <div class="currency-summary mb-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-primary text-white">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <h5 class="mb-1">${{ (totalWishlistValue$ | async) | number:'1.2-2' }}</h5>
+              <p class="mb-0">Total in USD</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="summary-card text-center p-4 rounded-3 bg-success text-white">
+              <div class="summary-icon mb-2">
+                <i class="fas fa-coins"></i>
+              </div>
+              <h5 class="mb-1">{{ (totalWishlistValue$ | async) || 0 | currency:4100 }}</h5>
+              <p class="mb-0">Total in KHR</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist Items Grid -->
+      <div class="wishlist-items-grid row g-4">
+        <div *ngFor="let item of items; let i = index" class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+          <div class="wishlist-item-card h-100 border-0 shadow-sm rounded-4 transition-effect">
+            <!-- Card Image -->
+            <div class="position-relative">
+              <img [src]="item.image?.[0] || 'assets/defaultimg.jpg'" 
+                   [alt]="item.name" 
+                   class="card-img-top rounded-top-4 img-fluid" 
+                   style="height: 220px; object-fit: contain; background-color: #f8f9fa;">
+              
+              <!-- Discount Badge -->
+              <div *ngIf="getDiscountPercentage(item) > 0" 
+                   class="discount-badge position-absolute top-0 start-0 m-2 badge bg-danger rounded-pill px-3 py-2">
+                {{ getDiscountPercentage(item) }}% OFF
+              </div>
+              
+              <!-- Action Buttons -->
+              <div class="card-actions position-absolute top-0 end-0 p-2">
+                <button class="btn btn-sm btn-outline-danger rounded-circle p-2 shadow-sm me-1" 
+                        (click)="removeFromWishlist(item._id || item.id)" 
+                        title="Remove from wishlist">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Card Body -->
+            <div class="card-body p-4">
+              <h5 class="card-title text-truncate mb-2" title="{{ item.name }}">{{ item.name }}</h5>
+              
+              <!-- Rating -->
+              <div class="rating mb-2">
+                <ng-container *ngFor="let star of getStars(item.rating || 0)">
+                  <i *ngIf="star.type === 'full'" class="fas fa-star text-warning"></i>
+                  <i *ngIf="star.type === 'half'" class="fas fa-star-half-alt text-warning"></i>
+                  <i *ngIf="star.type === 'empty'" class="far fa-star text-warning"></i>
+                </ng-container>
+                <span class="text-muted ms-2 text-sm">{{ item.numReviews || 0 }} reviews</span>
+              </div>
+              
+              <!-- Price -->
+              <div class="price-section d-flex align-items-center justify-content-between mb-3">
+                <div class="current-price fw-bold text-primary fs-5">${{ formatPrice(item.price) }}</div>
+                <div *ngIf="item.originalPrice && item.originalPrice > item.price" 
+                     class="original-price text-muted text-decoration-line-through ms-2">
+                  ${{ formatPrice(item.originalPrice) }}
+                </div>
+              </div>
+              
+              <!-- Action Buttons -->
+              <div class="d-grid gap-2">
+                <button (click)="addToCart(item)" 
+                        class="btn btn-primary py-2 rounded-3 fw-semibold transition-effect">
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+                <a [routerLink]="['/products-list', item._id || item.id, 'detail']" 
+                   class="btn btn-outline-secondary py-2 rounded-3 fw-semibold transition-effect">
+                  <i class="fas fa-eye me-2"></i>View Details
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist Insights -->
+      <div class="wishlist-insights mt-5">
+        <h3 class="mb-4 text-center">Wishlist Insights</h3>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="insight-card p-4 rounded-4 border-0 shadow-sm">
+              <h5 class="text-center mb-4">Most Expensive Item</h5>
+              <ng-container *ngIf="getMostExpensiveItem$() | async as item">
+                <div *ngIf="item" class="d-flex align-items-center">
+                  <img [src]="item.image?.[0] || 'assets/defaultimg.jpg'" 
+                       [alt]="item.name" 
+                       class="me-3 rounded-3" 
+                       style="width: 80px; height: 80px; object-fit: contain; background-color: #f8f9fa;">
+                  <div class="flex-grow-1">
+                    <div class="fw-bold text-truncate" title="{{ item.name }}">{{ item.name }}</div>
+                    <div class="text-primary fs-5">${{ formatPrice(item.price) }}</div>
+                  </div>
+                </div>
+                <div *ngIf="!item" class="text-center text-muted py-3">No items available</div>
+              </ng-container>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="insight-card p-4 rounded-4 border-0 shadow-sm">
+              <h5 class="text-center mb-4">Least Expensive Item</h5>
+              <ng-container *ngIf="getLeastExpensiveItem$() | async as item">
+                <div *ngIf="item" class="d-flex align-items-center">
+                  <img [src]="item.image?.[0] || 'assets/defaultimg.jpg'" 
+                       [alt]="item.name" 
+                       class="me-3 rounded-3" 
+                       style="width: 80px; height: 80px; object-fit: contain; background-color: #f8f9fa;">
+                  <div class="flex-grow-1">
+                    <div class="fw-bold text-truncate" title="{{ item.name }}">{{ item.name }}</div>
+                    <div class="text-primary fs-5">${{ formatPrice(item.price) }}</div>
+                  </div>
+                </div>
+                <div *ngIf="!item" class="text-center text-muted py-3">No items available</div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,187 @@
+<div class="product-list-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-title">
+        <h1 *ngIf="!state.searchQuery">All Products</h1>
+        <h1 *ngIf="state.searchQuery">Search Results for "{{ state.searchQuery }}"</h1>
+        <p class="results-count" *ngIf="!state.loading">
+          {{ state.totalItems }} products found
+          <span *ngIf="hasActiveFilters()" class="active-filters">
+            ({{ getActiveFiltersCount() }} filters active)
+          </span>
+        </p>
+      </div>
+      
+      <div class="page-actions">
+        <button class="btn btn-outline-secondary" 
+                (click)="clearAllFilters()"
+                *ngIf="hasActiveFilters()">
+          <i class="fas fa-times me-2"></i>Clear All Filters
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Filter Sidebar -->
+      <div class="col-lg-3 col-md-4">
+        <app-product-filter 
+          [initialFilters]="currentFilters"
+          [availableCategories]="availableCategories"
+          [availableBrands]="availableBrands"
+          [availableTags]="availableTags"
+          [maxPrice]="1000"
+          [isLoading]="state.loading"
+          (filtersChanged)="onFiltersChanged($event)"
+          (filtersReset)="onFiltersReset()">
+        </app-product-filter>
+      </div>
+
+      <!-- Products Content -->
+      <div class="col-lg-9 col-md-8">
+        <!-- Sort and View Controls -->
+        <app-product-sort 
+          [currentSort]="currentSort"
+          [totalItems]="state.totalItems"
+          [currentPage]="state.currentPage"
+          [itemsPerPage]="state.itemsPerPage"
+          [loading]="state.loading"
+          [config]="sortConfig"
+          (sortChanged)="onSortChanged($event)"
+          (itemsPerPageChanged)="onPageSizeChanged($event)"
+          (viewChanged)="onViewChanged($event)">
+        </app-product-sort>
+
+        <!-- Loading State -->
+        <div class="loading-state" *ngIf="state.loading">
+          <div class="text-center py-5">
+            <div class="spinner-border text-primary mb-3" role="status">
+              <span class="sr-only">Loading products...</span>
+            </div>
+            <p class="text-muted">Loading amazing products for you...</p>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div class="products-container" *ngIf="state.loading">
+          <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4" *ngFor="let i of [1,2,3,4,5,6,7,8,9]">
+              <div class="skeleton skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-text"></div>
+                <div class="skeleton skeleton-price"></div>
+                <div class="skeleton skeleton-button"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" *ngIf="state.error && !state.loading">
+          <div class="text-center py-5">
+            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+            <h3>Oops! Something went wrong</h3>
+            <p class="text-muted">{{ state.error }}</p>
+            <button class="btn btn-primary" (click)="retryLoading()">
+              <i class="fas fa-redo me-2"></i>Try Again
+            </button>
+          </div>
+        </div>
+
+        <!-- No Results State -->
+        <div class="no-results" *ngIf="!state.loading && !state.error && state.paginatedProducts.length === 0">
+          <div class="text-center py-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h3>No products found</h3>
+            <p class="text-muted">
+              {{ state.searchQuery 
+                ? `No products match your search for "${state.searchQuery}"` 
+                : 'No products match your current filters' }}
+            </p>
+            <button class="btn btn-outline-primary" (click)="clearAllFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container" *ngIf="!state.loading && !state.error && state.paginatedProducts.length > 0">
+          <div class="product-grid" [class.grid-view]="currentView === 'grid'" [class.list-view]="currentView === 'list'">
+            <!-- Grid View -->
+            <div class="row" *ngIf="currentView === 'grid'">
+              <div class="col-md-6 col-lg-4 mb-4" 
+                   *ngFor="let product of state.paginatedProducts; trackBy: trackByProduct">
+                <app-product-card 
+                  [product]="product"
+                  [isLoading]="state.loading"
+                  (addToCart)="onAddToCart(product)"
+                  (addToWishlist)="onAddToWishlist(product)"
+                  (quickView)="onQuickView(product)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- List View -->
+            <div class="product-list" *ngIf="currentView === 'list'">
+              <div class="product-list-item" 
+                   *ngFor="let product of state.paginatedProducts; trackBy: trackByProduct">
+                <div class="row align-items-center">
+                  <div class="col-md-3">
+                    <img [src]="getProductImage(product)" 
+                         [alt]="product.name" 
+                         class="product-list-image">
+                  </div>
+                  <div class="col-md-6">
+                    <h5 class="product-list-title">{{ product.name }}</h5>
+                    <p class="product-list-description">{{ product.description }}</p>
+                    <div class="product-list-meta">
+                      <span class="brand">{{ product.brand }}</span>
+                      <span class="category">{{ getProductCategory(product) }}</span>
+                      <div class="rating">
+                        <i class="fas fa-star" *ngFor="let _ of getFilledStars(product.rating || 0)"></i>
+                        <i class="far fa-star" *ngFor="let _ of getEmptyStars(product.rating || 0)"></i>
+                        <span class="rating-text">({{ product.numReviews || 0 }})</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-end">
+                    <div class="product-list-price">
+                      <span class="current-price">${{ product.price.toFixed(2) }}</span>
+                      <span class="original-price" 
+                            *ngIf="product.originalPrice && product.originalPrice > product.price">
+                        ${{ product.originalPrice.toFixed(2) }}
+                      </span>
+                    </div>
+                    <div class="product-list-actions">
+                      <button class="btn btn-primary btn-sm me-2" 
+                              (click)="onAddToCart(product)">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                      </button>
+                      <button class="btn btn-outline-secondary btn-sm" 
+                              (click)="onQuickView(product)">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper" *ngIf="!state.loading && !state.error && state.totalPages > 1">
+          <app-product-pagination 
+            [pagination]="getPaginationInfo()"
+            [config]="paginationConfig"
+            [loading]="state.loading"
+            [disabled]="state.loading"
+            (pageChanged)="onPageChanged($event)"
+            (pageSizeChanged)="onPageSizeChanged($event)">
+          </app-product-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

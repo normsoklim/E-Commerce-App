@@ -1,0 +1,30 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span>ShopEase</span>
+      </div>
+      <p class="auth-tagline">Your Shopping Destination</p>
+    </div>
+    
+    <div class="auth-body">
+      <router-outlet name="login"></router-outlet>
+    </div>
+    
+    <div class="auth-footer">
+      <p>&copy; {{ currentYear }} ShopEase. All rights reserved.</p>
+      <div class="auth-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Help Center</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="auth-decoration">
+    <div class="decoration-circle circle-1"></div>
+    <div class="decoration-circle circle-2"></div>
+    <div class="decoration-circle circle-3"></div>
+  </div>
+</div>

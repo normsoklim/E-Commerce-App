@@ -1,0 +1,52 @@
+<div class="auth-dialog animate-fade-in shadow-lg">
+  <h2 mat-dialog-title class="dialog-title mb-3">
+    {{ isLogin ? 'Welcome Back 👋' : 'Create Account ✨' }}
+  </h2>
+
+  <p class="dialog-subtitle mb-4 text-muted text-center">
+    {{ isLogin ? 'Please sign in to continue shopping' : 'Sign up to start your journey with us' }}
+  </p>
+
+  <mat-dialog-content class="dialog-content">
+    <form (ngSubmit)="submit()" class="auth-form">
+      <!-- Name Field (only in Register) -->
+      <mat-form-field *ngIf="!isLogin" appearance="outline" class="w-100 mb-3">
+        <mat-label>Full Name</mat-label>
+        <input matInput [(ngModel)]="fullName" name="fullName" placeholder="Your name" required />
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="email" name="email" type="email" placeholder="Enter your email" required />
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="w-100 mb-2">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="password" name="password" type="password" placeholder="Enter your password" required />
+      </mat-form-field>
+
+      <p class="text-danger text-center mb-3" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <!-- Actions -->
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <button mat-stroked-button type="button" (click)="close()" [disabled]="loading" class="px-4">
+          Cancel
+        </button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="loading" class="px-4">
+          {{ loading ? (isLogin ? 'Logging in...' : 'Registering...') : (isLogin ? 'Login' : 'Register') }}
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center mt-3">
+      <small>
+        {{ isLogin ? "Don't have an account?" : 'Already have an account?' }}
+        <a href="#" (click)="toggleAuthMode($event)">
+          {{ isLogin ? 'Register' : 'Login' }}
+        </a>
+      </small>
+    </div>
+  </mat-dialog-content>
+</div>

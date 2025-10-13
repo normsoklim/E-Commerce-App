@@ -1,0 +1,282 @@
+<div class="category-detail-page">
+  <div class="container">
+    <!-- Category Header -->
+    <div class="category-header">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="category-title">{{ category?.name || 'Category Name' }}</h1>
+          <p class="category-description">{{ category?.description || 'Category description goes here...' }}</p>
+          
+          <div class="category-stats">
+            <div class="stat-item">
+              <div class="stat-icon products">
+                <i class="fas fa-box"></i>
+              </div>
+              <div>
+                <div class="stat-value">{{ totalProducts }}</div>
+                <div class="stat-label">Products</div>
+              </div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-icon brands">
+                <i class="fas fa-tags"></i>
+              </div>
+              <div>
+                <div class="stat-value">{{ totalBrands }}</div>
+                <div class="stat-label">Brands</div>
+              </div>
+            </div>
+            
+            <div class="stat-item">
+              <div class="stat-icon rating">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <div class="stat-value">{{ averageRating }}</div>
+                <div class="stat-label">Avg Rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 text-lg-end">
+          <div class="category-image" *ngIf="category?.image">
+            <img [src]="category?.image" [alt]="category?.name || 'Category'" class="img-fluid rounded">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Filter Sidebar -->
+      <div class="col-lg-3 col-md-4">
+        <div class="filter-sidebar">
+          <!-- Price Range Filter -->
+          <div class="filter-section">
+            <h6 class="filter-title">
+              <i class="fas fa-dollar-sign"></i>
+              Price Range
+            </h6>
+            <div class="price-range">
+              <div class="price-inputs">
+                <div class="price-input">
+                  <input type="number" 
+                         placeholder="Min" 
+                         [(ngModel)]="filters.minPrice"
+                         (ngModelChange)="onPriceFilterChange(filters.minPrice, filters.maxPrice)">
+                  <label>Min</label>
+                </div>
+                <div class="price-input">
+                  <input type="number" 
+                         placeholder="Max" 
+                         [(ngModel)]="filters.maxPrice"
+                         (ngModelChange)="onPriceFilterChange(filters.minPrice, filters.maxPrice)">
+                  <label>Max</label>
+                </div>
+              </div>
+              <div class="price-range-slider">
+                <!-- Add your range slider here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="filter-section">
+            <h6 class="filter-title">
+              <i class="fas fa-tag"></i>
+              Brands
+            </h6>
+            <div class="filter-checkbox" *ngFor="let brand of availableBrands">
+              <input type="checkbox" 
+                     [id]="'brand-' + brand.value"
+                     [value]="brand.value"
+                     [(ngModel)]="filters.brands"
+                     (change)="onFilterChange()">
+              <label [for]="'brand-' + brand.value">
+                {{ brand.label }}
+                <span class="filter-count">{{ brand.count }}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-section">
+            <h6 class="filter-title">
+              <i class="fas fa-star"></i>
+              Customer Rating
+            </h6>
+            <div class="rating-filter">
+              <div class="rating-item" 
+                   *ngFor="let rating of [4, 3, 2, 1]"
+                   (click)="onRatingFilterChange(rating)">
+                <div class="rating-stars">
+                  <i class="fas fa-star" *ngFor="let _ of [].constructor(rating)"></i>
+                  <i class="far fa-star" *ngFor="let _ of [].constructor(5 - rating)"></i>
+                </div>
+                <span class="rating-text">& Up</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other Filters -->
+          <div class="filter-section">
+            <h6 class="filter-title">
+              <i class="fas fa-filter"></i>
+              More Filters
+            </h6>
+            <div class="filter-checkbox">
+              <input type="checkbox" 
+                     id="in-stock"
+                     [(ngModel)]="filters.inStockOnly"
+                     (change)="onFilterChange()">
+              <label for="in-stock">In Stock Only</label>
+            </div>
+            <div class="filter-checkbox">
+              <input type="checkbox" 
+                     id="on-sale"
+                     [(ngModel)]="filters.onSaleOnly"
+                     (change)="onFilterChange()">
+              <label for="on-sale">On Sale</label>
+            </div>
+            <div class="filter-checkbox">
+              <input type="checkbox" 
+                     id="free-shipping"
+                     [(ngModel)]="filters.freeShipping"
+                     (change)="onFilterChange()">
+              <label for="free-shipping">Free Shipping</label>
+            </div>
+          </div>
+
+          <!-- Clear Filters -->
+          <button class="btn btn-outline-secondary w-100" 
+                  (click)="clearAllFilters()"
+                  *ngIf="hasActiveFilters()">
+            <i class="fas fa-times me-2"></i>Clear All Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <div class="col-lg-9 col-md-8">
+        <div class="products-section">
+          <!-- Sort and View Controls -->
+          <div class="sort-controls">
+            <div class="results-info">
+              <span class="text-muted">Showing {{ filteredProducts.length }} of {{ totalProducts }} products</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+              <div class="sort-dropdown">
+                <select class="form-control" 
+                        [(ngModel)]="sortBy"
+                        (ngModelChange)="onSortChange(sortBy)">
+                  <option value="relevance">Sort by: Relevance</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="newest">Newest First</option>
+                  <option value="name-asc">Name: A to Z</option>
+                  <option value="name-desc">Name: Z to A</option>
+                </select>
+              </div>
+              
+              <div class="view-toggle">
+                <button class="view-btn active" 
+                        (click)="onViewModeChange('grid')"
+                        [class.active]="viewMode === 'grid'">
+                  <i class="fas fa-th"></i>
+                </button>
+                <button class="view-btn" 
+                        (click)="onViewModeChange('list')"
+                        [class.active]="viewMode === 'list'">
+                  <i class="fas fa-list"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div class="loading-state" *ngIf="loading">
+            <div class="row">
+              <div class="col-lg-4 col-md-6 mb-4" *ngFor="let i of [1,2,3,4,5,6,7,8,9]">
+                <div class="loading-skeleton skeleton-card">
+                  <div class="skeleton skeleton-image"></div>
+                  <div class="skeleton skeleton-title"></div>
+                  <div class="skeleton skeleton-text"></div>
+                  <div class="skeleton skeleton-price"></div>
+                  <div class="skeleton skeleton-button"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Results State -->
+          <div class="no-results" *ngIf="!loading && filteredProducts.length === 0">
+            <div class="text-center py-5">
+              <i class="fas fa-search fa-3x text-muted mb-3"></i>
+              <h3>No products found</h3>
+              <p class="text-muted">Try adjusting your filters or search terms</p>
+              <button class="btn btn-primary" (click)="clearAllFilters()">Clear Filters</button>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="product-grid" *ngIf="!loading && viewMode === 'grid' && filteredProducts.length > 0">
+            <div class="product-grid-item"
+                 *ngFor="let product of filteredProducts; trackBy: trackByProduct">
+              <!-- Use Product Card Component -->
+              <app-product-card
+                [product]="product"
+                [isLoading]="loading"
+                (addToCart)="onAddToCart(product)"
+                (addToWishlist)="onAddToWishlist(product)"
+                (quickView)="viewProductDetail(product)">
+              </app-product-card>
+            </div>
+          </div>
+
+          <!-- Products List -->
+          <div class="product-list" *ngIf="!loading && viewMode === 'list' && filteredProducts.length > 0">
+            <div class="product-list-item" 
+                 *ngFor="let product of filteredProducts; trackBy: trackByProduct">
+              <!-- OR USE A LIST VARIANT OF THE PRODUCT CARD -->
+              <app-product-card 
+                [product]="product"
+                [isLoading]="loading"
+                (addToCart)="onAddToCart(product)"
+                (addToWishlist)="onAddToWishlist(product)"
+                (quickView)="viewProductDetail(product)">
+              </app-product-card>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-wrapper" *ngIf="!loading && totalPages > 1">
+            <nav aria-label="Product pagination">
+              <ul class="pagination">
+                <li class="page-item" [class.disabled]="currentPage === 1">
+                  <a class="page-link" href="#" (click)="changePage(currentPage - 1)">
+                    <i class="fas fa-chevron-left"></i>
+                  </a>
+                </li>
+                
+                <li class="page-item" 
+                    *ngFor="let page of getVisiblePages()"
+                    [class.active]="page === currentPage">
+                  <a class="page-link" href="#" (click)="changePage(page)">{{ page }}</a>
+                </li>
+                
+                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                  <a class="page-link" href="#" (click)="changePage(currentPage + 1)">
+                    <i class="fas fa-chevron-right"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

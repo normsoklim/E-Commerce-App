@@ -1,0 +1,250 @@
+<div class="product-filter" [class.collapsed]="!isExpanded">
+  <!-- Filter Header -->
+  <div class="filter-header">
+    <div class="filter-title">
+      <h3>Filters</h3>
+      <span class="active-count" *ngIf="hasActiveFilters()">
+        {{ getActiveFiltersCount() }} active
+      </span>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-sm btn-outline-secondary reset-btn" 
+              (click)="resetFilters()" 
+              *ngIf="hasActiveFilters()"
+              type="button">
+        <i class="fas fa-redo"></i> Reset
+      </button>
+      <button class="btn btn-sm toggle-btn" 
+              (click)="toggleFilterPanel()" 
+              type="button">
+        <i class="fas" [class.fa-chevron-up]="isExpanded" [class.fa-chevron-down]="!isExpanded"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Content -->
+  <div class="filter-content" [class.show]="isExpanded">
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" *ngIf="isLoading">
+      <div class="spinner-border" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Price Range -->
+    <div class="filter-section">
+      <div class="section-header" (click)="toggleSection('price')">
+        <h4>Price Range</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'price'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'price' || !activeSection">
+        <div class="price-display">
+          <span class="price-label">{{ getPriceRangeText() }}</span>
+          <button class="btn btn-sm btn-link clear-btn" 
+                  (click)="clearFilterType('priceRange')"
+                  *ngIf="filters.priceRange.min > 0 || filters.priceRange.max < maxPrice"
+                  type="button">
+            Clear
+          </button>
+        </div>
+        
+        <div class="price-inputs">
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" 
+                   class="form-control" 
+                   [(ngModel)]="filters.priceRange.min" 
+                   min="0" 
+                   [max]="filters.priceRange.max"
+                   (ngModelChange)="onMinPriceChange($event)">
+          </div>
+          <span class="price-separator">-</span>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" 
+                   class="form-control" 
+                   [(ngModel)]="filters.priceRange.max" 
+                   min="0" 
+                   [max]="maxPrice"
+                   (ngModelChange)="onMaxPriceChange($event)">
+          </div>
+        </div>
+
+        <div class="price-slider">
+          <div class="slider-container">
+            <input type="range" 
+                   class="form-range range-min" 
+                   min="0" 
+                   [max]="maxPrice" 
+                   step="10"
+                   [(ngModel)]="filters.priceRange.min"
+                   (ngModelChange)="onMinPriceChange($event)">
+            <input type="range" 
+                   class="form-range range-max" 
+                   min="0" 
+                   [max]="maxPrice" 
+                   step="10"
+                   [(ngModel)]="filters.priceRange.max"
+                   (ngModelChange)="onMaxPriceChange($event)">
+            <div class="slider-track">
+              <div class="slider-range" 
+                   [style.left.%]="(filters.priceRange.min / maxPrice) * 100"
+                   [style.width.%]="((filters.priceRange.max - filters.priceRange.min) / maxPrice) * 100">
+              </div>
+            </div>
+          </div>
+          <div class="slider-labels">
+            <span>$0</span>
+            <span>${{ filters.priceRange.min }} - ${{ filters.priceRange.max }}</span>
+            <span>${{ maxPrice }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="filter-section" *ngIf="availableCategories.length > 0">
+      <div class="section-header" (click)="toggleSection('categories')">
+        <h4>Categories</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'categories'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'categories' || !activeSection">
+        <div class="selected-display">
+          <span>{{ getSelectedCategoriesText() }}</span>
+          <button class="btn btn-sm btn-link clear-btn" 
+                  (click)="clearFilterType('categories')"
+                  *ngIf="filters.categories.length > 0"
+                  type="button">
+            Clear
+          </button>
+        </div>
+        <div class="filter-options">
+          <div class="filter-option" 
+               *ngFor="let category of availableCategories; trackBy: trackByValue"
+               [class.selected]="isCategorySelected(category.value)">
+            <label class="custom-checkbox">
+              <input type="checkbox" 
+                     [checked]="isCategorySelected(category.value)"
+                     (change)="toggleCategory(category.value)">
+              <span class="checkmark"></span>
+              <span class="option-label">{{ category.label }}</span>
+              <span class="option-count" *ngIf="category.count">({{ category.count }})</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brands -->
+    <div class="filter-section" *ngIf="availableBrands.length > 0">
+      <div class="section-header" (click)="toggleSection('brands')">
+        <h4>Brands</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'brands'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'brands' || !activeSection">
+        <div class="selected-display">
+          <span>{{ filters.brands.length > 0 ? `${filters.brands.length} Brands Selected` : 'All Brands' }}</span>
+          <button class="btn btn-sm btn-link clear-btn" 
+                  (click)="clearFilterType('brands')"
+                  *ngIf="filters.brands.length > 0"
+                  type="button">
+            Clear
+          </button>
+        </div>
+        <div class="filter-options scrollable">
+          <div class="filter-option" 
+               *ngFor="let brand of availableBrands; trackBy: trackByValue"
+               [class.selected]="isBrandSelected(brand.value)">
+            <label class="custom-checkbox">
+              <input type="checkbox" 
+                     [checked]="isBrandSelected(brand.value)"
+                     (change)="toggleBrand(brand.value)">
+              <span class="checkmark"></span>
+              <span class="option-label">{{ brand.label }}</span>
+              <span class="option-count" *ngIf="brand.count">({{ brand.count }})</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating -->
+    <div class="filter-section">
+      <div class="section-header" (click)="toggleSection('rating')">
+        <h4>Customer Rating</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'rating'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'rating' || !activeSection">
+        <div class="rating-options">
+          <div class="rating-option" 
+               *ngFor="let option of ratingOptions"
+               [class.active]="filters.rating === option.value"
+               (click)="setRating(option.value)">
+            <span class="rating-stars">{{ option.stars }}</span>
+            <span class="rating-label">{{ option.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability -->
+    <div class="filter-section">
+      <div class="section-header" (click)="toggleSection('availability')">
+        <h4>Availability</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'availability'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'availability' || !activeSection">
+        <div class="availability-options">
+          <label class="custom-checkbox">
+            <input type="checkbox" 
+                   [(ngModel)]="filters.inStockOnly"
+                   (ngModelChange)="onInStockChange()">
+            <span class="checkmark"></span>
+            <span class="option-label">In Stock Only</span>
+          </label>
+          <label class="custom-checkbox">
+            <input type="checkbox" 
+                   [(ngModel)]="filters.onSaleOnly"
+                   (ngModelChange)="onSaleChange()">
+            <span class="checkmark"></span>
+            <span class="option-label">On Sale Only</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="filter-section" *ngIf="availableTags.length > 0">
+      <div class="section-header" (click)="toggleSection('tags')">
+        <h4>Tags</h4>
+        <i class="fas fa-chevron-down section-toggle" 
+           [class.rotated]="activeSection === 'tags'"></i>
+      </div>
+      <div class="section-content" [class.show]="activeSection === 'tags' || !activeSection">
+        <div class="selected-display">
+          <span>{{ filters.tags.length > 0 ? `${filters.tags.length} Tags Selected` : 'All Tags' }}</span>
+          <button class="btn btn-sm btn-link clear-btn" 
+                  (click)="clearFilterType('tags')"
+                  *ngIf="filters.tags.length > 0"
+                  type="button">
+            Clear
+          </button>
+        </div>
+        <div class="tags-container">
+          <span class="tag" 
+                *ngFor="let tag of availableTags; trackBy: trackByValue"
+                [class.selected]="isTagSelected(tag.value)"
+                (click)="toggleTag(tag.value)">
+            {{ tag.label }}
+            <span class="tag-count" *ngIf="tag.count">{{ tag.count }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

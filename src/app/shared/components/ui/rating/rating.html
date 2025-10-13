@@ -1,0 +1,9 @@
+<div class="rating">
+  <span *ngFor="let star of stars" 
+        class="star" 
+        [class.filled]="star <= rating" 
+        [class.half-filled]="isHalfStar(star)">
+    <i class="fas fa-star"></i>
+  </span>
+  <span class="rating-value" *ngIf="showValue">{{ rating.toFixed(1) }}</span>
+</div>
