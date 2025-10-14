@@ -1,4 +1,4 @@
-import { NgClass, NgIf } from '@angular/common';
+import { DatePipe, NgClass, NgIf, TitleCasePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -8,7 +8,7 @@ import { ChangePassword } from '../change-password/change-password';
 
 @Component({
   selector: 'app-profile',
-  imports: [NgClass, ReactiveFormsModule, RouterLink, ChangePassword, NgIf],
+  imports: [NgClass, ReactiveFormsModule, RouterLink, ChangePassword, NgIf, DatePipe, TitleCasePipe],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })

@@ -1,105 +1,158 @@
-<div class="container py-4 profile-container">
-  <div class="row">
-    <!-- Sidebar with Avatar -->
-    <div class="col-md-4 mb-4">
-      <div class="card shadow-sm border-0">
-        <div class="card-body text-center">
-          <div class="profile-avatar mb-3">
-            <img [src]="currentUser?.avatar|| 'assets/images/default-avatar.png'" alt="Profile Avatar"
-              class="rounded-circle img-thumbnail" width="200" height="200" object-fit="contain">
+<div class="container profile-container">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card profile-header text-center text-white p-4 rounded-3">
+        <div class="d-flex flex-column align-items-center">
+          <div class="position-relative mb-3">
+            <div class="profile-avatar mx-auto">
+              <img [src]="currentUser?.avatar || 'assets/userlogo.png'" alt="Profile Avatar"
+                class="rounded-circle img-thumbnail border-0" width="180" height="180" style="object-fit: cover;">
+              <div class="avatar-overlay rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fas fa-camera"></i>
+              </div>
+            </div>
           </div>
-          <h5 class="fw-bold mb-1">{{ currentUser?.name }}</h5>
-          <p class="text-muted small mb-3">{{ currentUser?.email }}</p>
+          <div class="user-info text-center">
+            <h5 class="fw-bold mb-1 text-white">{{ currentUser?.name }}</h5>
+            <p class="text-white opacity-75 mb-2">{{ currentUser?.email }}</p>
+            <p class="text-white opacity-50 mb-0" *ngIf="currentUser?.isAdmin">Administrator Account</p>
+            <p class="text-white opacity-50 mb-0" *ngIf="!currentUser?.isAdmin">User Account</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-          <!-- Upload New Avatar -->
-          <div>
+  <div class="row">
+    <!-- Sidebar with Avatar and Actions -->
+    <div class="col-lg-4 mb-4 mb-lg-0">
+      <div class="card h-100">
+        <div class="card-body text-center py-4">
+          <div class="mb-4">
             <input type="file" hidden #avatarInput (change)="onAvatarChange($event)">
-            <button type="button" (click)="avatarInput.click()">Change Avatar
-              <i class="fas fa-camera"></i> Change Photo
+            <button type="button" (click)="avatarInput.click()" class="change-avatar-btn btn btn-primary mb-3 d-flex align-items-center justify-content-center mx-auto">
+              <i class="fas fa-camera me-2"></i> Change Avatar
             </button>
+          </div>
+          
+          <div class="profile-stats mt-4 pt-3 border-top">
+            <div class="row text-center">
+              <div class="col-6 mb-3 mb-md-0" *ngIf="currentUser?.isAdmin">
+                <div class="stat-number fw-bold" style="font-size: 1.5rem; color: #6a11cb;">Admin</div>
+                <div class="stat-label text-muted">Account Type</div>
+              </div>
+              <div class="col-6" *ngIf="!currentUser?.isAdmin">
+                <div class="stat-number fw-bold" style="font-size: 1.5rem; color: #2575fc;">User</div>
+                <div class="stat-label text-muted">Account Type</div>
+              </div>
+              <div class="col-6" *ngIf="currentUser?.createdAt">
+                <div class="stat-number fw-bold" style="font-size: 1.5rem; color: #2575fc;">{{ currentUser?.createdAt | date:'MMM yyyy' }}</div>
+                <div class="stat-label text-muted">Member Since</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Profile Form -->
-    <div class="col-md-8">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-white">
-          <h4 class="mb-0">My Profile</h4>
+    <div class="col-lg-8">
+      <div class="card mb-4">
+        <div class="card-header py-3 px-4">
+          <h4 class="mb-0 fw-bold">Personal Information</h4>
         </div>
-        <div class="card-body">
+        <div class="card-body p-4">
 
           <!-- Success Alert -->
-          <div *ngIf="success" class="alert alert-success alert-dismissible fade show">
-            <strong>Success!</strong> Your profile has been updated.
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          <div *ngIf="success" class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <i class="fas fa-check-circle me-2"></i> Your profile has been updated successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
           </div>
 
           <!-- Error Alert -->
-          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
-            <strong>Error!</strong> {{ error }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i> {{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
           </div>
 
-          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
             <div class="row">
-              <div class="col-md-6 mb-3">
-                <label for="fullName" class="form-label">Full Name</label>
-                <input type="text" formControlName="fullName" id="fullName" class="form-control"
-                  [ngClass]="{ 'is-invalid': submitted && f['fullName'].errors }" />
-                <div *ngIf="submitted && f['fullName'].errors" class="invalid-feedback">
-                  Full Name is required
+              <div class="col-md-6 mb-4">
+                <label for="fullName" class="form-label fw-semibold">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fas fa-user text-primary"></i></span>
+                  <input type="text" formControlName="fullName" id="fullName" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['fullName'].errors }" placeholder="Enter your full name" />
+                </div>
+                <div *ngIf="submitted && f['fullName'].errors" class="invalid-feedback d-block">
+                  <div *ngIf="f['fullName'].errors['required']">Full Name is required</div>
                 </div>
               </div>
 
-              <div class="col-md-6 mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" formControlName="email" id="email" class="form-control"
-                  [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" />
-                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
-                  Valid Email is required
+              <div class="col-md-6 mb-4">
+                <label for="email" class="form-label fw-semibold">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fas fa-envelope text-primary"></i></span>
+                  <input type="email" formControlName="email" id="email" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" placeholder="Enter your email" />
+                </div>
+                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback d-block">
+                  <div *ngIf="f['email'].errors['required']">Email is required</div>
+                  <div *ngIf="f['email'].errors['email']">Please enter a valid email address</div>
                 </div>
               </div>
 
-              <div class="col-md-6 mb-3">
-                <label for="phone" class="form-label">Phone</label>
-                <input type="tel" formControlName="phone" id="phone" class="form-control"
-                  [ngClass]="{ 'is-invalid': submitted && f['phone'].errors }" />
-                <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback">
+              <div class="col-md-6 mb-4">
+                <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fas fa-phone text-primary"></i></span>
+                  <input type="tel" formControlName="phone" id="phone" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['phone'].errors }" placeholder="Enter your phone number" />
+                </div>
+                <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback d-block">
                   <div *ngIf="f['phone'].errors['required']">Phone is required</div>
                   <div *ngIf="f['phone'].errors['pattern']">Enter a valid phone number</div>
                 </div>
               </div>
 
+              <div class="col-md-6 mb-4">
+                <label for="role" class="form-label fw-semibold">Account Role</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fas fa-user-tag text-primary"></i></span>
+                  <input type="text" class="form-control" [value]="currentUser?.isAdmin ? 'Administrator' : 'User'" readonly placeholder="Account role" />
+                </div>
+              </div>
 
-              <div class="col-md-6 mb-3">
-                <label for="address" class="form-label">Address</label>
-                <textarea formControlName="address" id="address" rows="3" class="form-control"
-                  [ngClass]="{ 'is-invalid': submitted && f['address'].errors }"></textarea>
-                <div *ngIf="submitted && f['address'].errors" class="invalid-feedback">
-                  Address is required
+              <div class="col-12 mb-4">
+                <label for="address" class="form-label fw-semibold">Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                  <textarea formControlName="address" id="address" rows="3" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f['address'].errors }" placeholder="Enter your address"></textarea>
+                </div>
+                <div *ngIf="submitted && f['address'].errors" class="invalid-feedback d-block">
+                  <div *ngIf="f['address'].errors['required']">Address is required</div>
                 </div>
               </div>
             </div>
 
-            <div class="d-flex justify-content-end mt-3">
-              <button type="submit" class="btn btn-primary" [disabled]="loading">
-                <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
-                Save Changes
+            <div class="d-flex justify-content-end gap-2 mt-2">
+              <a routerLink="/dashboard" class="btn btn-outline-secondary px-4">Cancel</a>
+              <button type="submit" class="btn btn-primary px-4" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <i class="fas fa-save me-2" *ngIf="!loading"></i> Save Changes
               </button>
-              <a routerLink="/dashboard" class="btn btn-outline-secondary ms-2">Cancel</a>
             </div>
           </form>
         </div>
       </div>
 
       <!-- Change Password Section -->
-      <div class="card shadow-sm border-0 mt-4">
-        <div class="card-header bg-white">
-          <h4 class="mb-0">Security</h4>
+      <div class="card security-section">
+        <div class="card-header py-3 px-4">
+          <h4 class="mb-0 fw-bold">Security Settings</h4>
         </div>
-        <div class="card-body">
+        <div class="card-body p-4">
           <app-change-password></app-change-password>
         </div>
       </div>

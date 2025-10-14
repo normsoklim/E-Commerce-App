@@ -21,7 +21,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
-    canActivate: [AuthGuard]
+    // Remove AuthGuard from home route to prevent redirect loop
   },
   {
     path: 'dashboard',
@@ -74,11 +74,9 @@ export const routes: Routes = [
     path: 'search',
     component: SearchBar
   },
-  // Fallback routes - only one wildcard allowed at the end
-  { path: '', redirectTo: '/auth/login', pathMatch: 'full' },
-  { path: '**', redirectTo: '/auth/login' }
-
-
-
-
+  // Fallback route - only one wildcard allowed at the end
+  { path: '**', redirectTo: '/auth' }
+  
+  
+  
 ];

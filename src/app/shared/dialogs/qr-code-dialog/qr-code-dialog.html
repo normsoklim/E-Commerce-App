@@ -1,0 +1,47 @@
+<!-- qr-code-dialog.component.html -->
+<div class="qr-code-dialog">
+  <div class="dialog-header">
+    <h2>Scan QR Code to Pay</h2>
+    <button mat-dialog-close class="close-btn" aria-label="Close dialog">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  
+  <div class="dialog-content">
+    <div class="qr-container">
+      <div class="qr-placeholder">
+        <qrcode
+          [qrdata]="qrCodeValue"
+          [width]="256"
+          [elementType]="'canvas'"
+          [alt]="'QR Code for Order ' + data.orderId"
+          [title]="'QR Code for Order ' + data.orderId"
+          class="qr-code-display">
+        </qrcode>
+      </div>
+      <p class="qr-instruction">Scan with your banking app</p>
+    </div>
+    
+    <div class="payment-details">
+      <h3>Amount: {{ data.amount | customCurrency:'KHR':4100 }} / {{ data.amount | customCurrency:'USD':0.00024 }}</h3>
+      <p class="order-id">Order ID: {{ data.orderId }}</p>
+      <p class="payment-method">Payment Method: {{ data.paymentMethod }}</p>
+    </div>
+    
+    <div class="payment-instructions">
+      <h4>How to pay:</h4>
+      <ol>
+        <li>Open your mobile banking app</li>
+        <li>Tap on "Scan QR" or "QR Payment"</li>
+        <li>Scan the QR code above</li>
+        <li>Confirm the payment details</li>
+        <li>Complete the transaction</li>
+      </ol>
+    </div>
+  </div>
+  
+  <div class="dialog-actions">
+    <button mat-dialog-close class="btn btn-outline-secondary">Cancel</button>
+    <button class="btn btn-success" (click)="onPaymentCompleted()">I've Paid</button>
+  </div>
+</div>

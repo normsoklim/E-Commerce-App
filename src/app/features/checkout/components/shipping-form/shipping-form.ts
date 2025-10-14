@@ -4,12 +4,12 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 
 @Component({
   selector: 'app-shipping-form',
-  imports: [FormsModule, ReactiveFormsModule,NgClass,NgIf],
+  imports: [FormsModule, ReactiveFormsModule, NgClass, NgIf],
   templateUrl: './shipping-form.html',
   styleUrl: './shipping-form.css'
 })
 export class ShippingForm {
-   @Input() defaultData: any = {};
+  @Input() defaultData: any = {};
   @Output() submit = new EventEmitter<any>();
   @Output() back = new EventEmitter<void>();
 

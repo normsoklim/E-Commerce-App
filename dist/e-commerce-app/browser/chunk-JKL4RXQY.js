@@ -1,1 +1,0 @@
-import{pa as a}from"./chunk-GBGWEVFP.js";var m=class n{transform(i,r,o){let e=i*r,t=e;return o==="up"?t=Math.ceil(e/100)*100:o==="down"?t=Math.floor(e/100)*100:t=e,"\u17DB"+t.toLocaleString()}static \u0275fac=function(r){return new(r||n)};static \u0275pipe=a({name:"currency",type:n,pure:!0})};export{m as a};

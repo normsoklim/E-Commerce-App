@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { map, catchError, tap } from 'rxjs/operators';
-import { environment } from '../../../envirements/envirement';
+import { environment } from '../../../environments/environment';
 import { Category } from '../models/category';
 
 @Injectable({

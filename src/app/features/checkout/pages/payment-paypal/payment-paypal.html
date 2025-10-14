@@ -1,0 +1,48 @@
+<!-- payment-paypal.component.html -->
+<div class="payment-paypal-container py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="payment-card text-center">
+          <h2 class="mb-4">Complete Your Payment</h2>
+          <p class="text-muted">Secure payment with PayPal</p>
+          
+          <div class="paypal-container d-flex flex-column align-items-center">
+            <div class="paypal-logo mb-4">
+              <i class="fab fa-paypal fa-5x text-primary" style="font-size: 4rem;"></i>
+            </div>
+            
+            <div class="payment-details">
+              <h4>Amount: {{ amount | customCurrency:'KHR':4100 }}</h4>
+              <p class="text-muted">Order ID: {{ orderId }}</p>
+              <p class="text-muted">Payment Method: PayPal</p>
+            </div>
+          </div>
+          
+          <div class="payment-instructions mt-4">
+            <h5>Payment Process:</h5>
+            <p class="text-start">
+              You will be redirected to PayPal to complete your payment securely. 
+              After completing the payment, you will be returned to our website 
+              to view your order confirmation.
+            </p>
+          </div>
+          
+          <div class="payment-actions mt-5">
+            <button class="btn btn-primary btn-paypal me-3" (click)="proceedToPayPal()">
+              <i class="fab fa-paypal me-2"></i> Pay with PayPal
+            </button>
+            <button class="btn btn-outline-secondary" (click)="cancelPayment()">Cancel</button>
+          </div>
+          
+          <div *ngIf="loading" class="loading-overlay">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Processing...</span>
+            </div>
+            <p>Redirecting to PayPal...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

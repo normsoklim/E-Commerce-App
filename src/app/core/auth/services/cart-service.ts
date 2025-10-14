@@ -6,7 +6,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Storage } from './storage';
 import { AuthService } from './auth-service';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../envirements/envirement';
+import { environment } from '../../../environments/environment';
 import { CartItem } from '../models/cart';
 
 export interface Cart {

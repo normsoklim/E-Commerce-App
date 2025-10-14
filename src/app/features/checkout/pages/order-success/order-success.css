@@ -1,0 +1,40 @@
+.order-success-container {
+  min-height: 70vh;
+  background-color: #f8f9fa;
+  padding: 2rem 0;
+}
+
+.success-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 2rem;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #28a745;
+}
+
+.order-details, .order-items, .shipping-info {
+  width: 100%;
+}
+
+.item-image {
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.success-actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .order-success-container {
+    padding: 1rem 0;
+  }
+  
+  .success-card {
+    padding: 1rem;
+  }
+}

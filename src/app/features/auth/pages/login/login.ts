@@ -39,8 +39,18 @@ export class Login {
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
 
     // Only redirect if user is authenticated and not already on login page
-    if (this.authService.isAuthenticated && this.router.url !== '/auth') {
-      this.router.navigate([this.returnUrl]);
+    if (this.authService.isAuthenticated) {
+      // If there's a return URL, navigate to it; otherwise go to appropriate default
+      if (this.returnUrl && this.returnUrl !== '/dashboard') {
+        this.router.navigate([this.returnUrl]);
+      } else {
+        const currentUser = this.authService.currentUserValue;
+        if (currentUser?.isAdmin) {
+          this.router.navigate(['/dashboard']);
+        } else {
+          this.router.navigate(['/']);
+        }
+      }
     }
   }
 
@@ -68,7 +78,10 @@ export class Login {
       next: (user: User) => {
         console.log('Login successful', user);
 
-        if (user.isAdmin == true) {
+        // Navigate to return URL if provided, otherwise to appropriate default page
+        if (this.returnUrl && this.returnUrl !== '/dashboard') {
+          this.router.navigate([this.returnUrl]);
+        } else if (user.isAdmin == true) {
           this.router.navigate(['/dashboard']);
         } else {
           this.router.navigate(['/']);

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { CurrencyPipe } from "../../../../shared/pipes/currency-pipe";
+import { CurrencyPipe as CustomCurrencyPipe } from "../../../../shared/pipes/currency-pipe";
 import { CartService } from '../../../../core/auth/services/cart-service';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -8,7 +8,7 @@ import {Cart, CartItem} from "../../../../core/auth/models/cart";
 
 @Component({
   selector: 'app-cart-summary',
-  imports: [CurrencyPipe, AsyncPipe, DecimalPipe,RouterLink],
+  imports: [CustomCurrencyPipe, AsyncPipe, DecimalPipe,RouterLink],
   templateUrl:'./cart-summary.html',
   styleUrl: './cart-summary.css'
 })
@@ -16,7 +16,7 @@ export class CartSummary {
   @Input() items: CartItem[] = [];
 
   constructor(
-     private cartService: CartService,    
+     private cartService: CartService,
      private route: Router
     ) {}
   get subtotal(): number {
@@ -34,7 +34,25 @@ export class CartSummary {
 
   checkout() {
     console.log('Proceed to checkout:', this.items);
-    this.route.navigate(['/checkout']);
+    // Check if cart has items
+    if (this.items.length === 0) {
+      console.warn('Cart is empty, cannot proceed to checkout');
+      return;
+    }
+    // Check if user is authenticated before proceeding to checkout
+    const token = localStorage.getItem('jwtToken'); // Use the correct token key
+    if (!token) {
+      // Redirect to login with return URL
+      // Since login is at the root of auth routes, navigate to /auth
+      console.warn('User not authenticated, redirecting to login');
+      this.route.navigate(['/auth'], {
+        queryParams: { returnUrl: '/checkout?step=payment' }
+      });
+    } else {
+      // Navigate to checkout page and start at payment step (step 2)
+      // The checkout page will handle the multi-step process: shipping -> payment -> review
+      this.route.navigate(['/checkout'], { queryParams: { step: 'payment' } });
+    }
   }
 
 

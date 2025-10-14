@@ -1,0 +1,51 @@
+<!-- payment-qr.component.html -->
+<div class="payment-qr-container py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="payment-card text-center">
+          <h2 class="mb-4">Complete Your Payment</h2>
+          <p class="text-muted">Scan the QR code below with your banking app to complete the payment</p>
+          
+          <div class="qr-container d-flex flex-column align-items-center">
+            <div class="qr-code mb-4">
+              <!-- In a real app, this would be a dynamically generated QR code -->
+              <div class="qr-placeholder">
+                <i class="fas fa-qrcode fa-5x text-primary"></i>
+              </div>
+            </div>
+            
+            <div class="payment-details">
+              <h4>Amount: {{ amount | customCurrency:'KHR':4100 }}</h4>
+              <p class="text-muted">Order ID: {{ orderId }}</p>
+              <p class="text-muted">Payment Method: KHQR</p>
+            </div>
+          </div>
+          
+          <div class="payment-instructions mt-4">
+            <h5>How to pay:</h5>
+            <ol class="text-start">
+              <li>Open your mobile banking app</li>
+              <li>Tap on "Scan QR" or "QR Payment"</li>
+              <li>Scan the QR code above</li>
+              <li>Confirm the payment details</li>
+              <li>Complete the transaction</li>
+            </ol>
+          </div>
+          
+          <div class="payment-actions mt-5">
+            <button class="btn btn-primary me-3" (click)="verifyPayment()">I've Paid</button>
+            <button class="btn btn-outline-secondary" (click)="cancelPayment()">Cancel</button>
+          </div>
+          
+          <div *ngIf="loading" class="loading-overlay">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Verifying payment...</span>
+            </div>
+            <p>Verifying payment...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

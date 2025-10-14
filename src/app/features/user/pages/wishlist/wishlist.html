@@ -96,7 +96,7 @@
               <div class="summary-icon mb-2">
                 <i class="fas fa-coins"></i>
               </div>
-              <h5 class="mb-1">{{ (totalWishlistValue$ | async) || 0 | currency:4100 }}</h5>
+              <h5 class="mb-1">{{ (totalWishlistValue$ | async) || 0 | customCurrency:'KHR':4100 }}</h5>
               <p class="mb-0">Total in KHR</p>
             </div>
           </div>

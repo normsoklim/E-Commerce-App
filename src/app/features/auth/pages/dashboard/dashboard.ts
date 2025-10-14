@@ -1,10 +1,12 @@
+import { DatePipe, NgIf, TitleCasePipe } from '@angular/common';
 import { Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/auth/services/auth-service';
 import { User } from '../../../../core/auth/models/user';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [NgIf, RouterLink, DatePipe, TitleCasePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })

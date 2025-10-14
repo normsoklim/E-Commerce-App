@@ -6,12 +6,12 @@ import { CartSummary } from "../../components/cart-summary/cart-summary";
 import {  EmptyCartComponent } from "../../components/empty-cart/empty-cart";
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CurrencyPipe } from "../../../../shared/pipes/currency-pipe";
+import { CurrencyPipe as CustomCurrencyPipe } from "../../../../shared/pipes/currency-pipe";
 import { CartItem } from '../../../../core/auth/models/cart';
 import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-cart',
-  imports: [CartSummary, NgIf, AsyncPipe, EmptyCartComponent, NgFor, RouterLink, CurrencyPipe, CartItems],
+  imports: [CartSummary, NgIf, AsyncPipe, EmptyCartComponent, NgFor, RouterLink, CustomCurrencyPipe, CartItems],
   templateUrl: './cart.html',
   styleUrl: './cart.css'
   

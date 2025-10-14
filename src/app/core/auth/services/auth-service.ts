@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { map, tap, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { User } from '../models/user';
-import { environment } from '../../../envirements/envirement';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'

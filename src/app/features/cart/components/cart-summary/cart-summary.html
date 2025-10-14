@@ -14,7 +14,7 @@
   </div>
   <div class="summary-line d-flex justify-content-between font-weight-bold border-top pt-2 mt-3">
     <span>Total in KHR:</span>
-    <span class="text-danger">{{ (total || 0) | currency:4100 }}</span>
+    <span class="text-danger">{{ (total || 0) | customCurrency:'KHR':4100 }}</span>
   </div>
 
   <button class="btn btn-primary btn-lg mt-4 w-100 checkout-btn" (click)="checkout()">

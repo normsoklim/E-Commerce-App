@@ -4,11 +4,11 @@ import { RouterLink } from '@angular/router';
 import { catchError, map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { CartService } from '../../../../core/auth/services/cart-service';
 import { WishlistService } from '../../../../core/auth/services/wishlist-service';
-import { CurrencyPipe } from '../../../../shared/pipes/currency-pipe';
+import { CurrencyPipe as CustomCurrencyPipe } from '../../../../shared/pipes/currency-pipe';
 import { NotificationService } from '../../../../core/auth/services/notification';
 @Component({
   selector: 'app-wishlist',
-  imports: [NgFor, RouterLink, AsyncPipe, NgIf, DecimalPipe, CurrencyPipe],
+  imports: [NgFor, RouterLink, AsyncPipe, NgIf, DecimalPipe, CustomCurrencyPipe],
   standalone: true,
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css'

@@ -1,13 +1,19 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'currency'
+  name: 'customCurrency'
 })
+
 export class CurrencyPipe implements PipeTransform {
 
-   transform(amount: number, rate: number, rounding?: 'up' | 'down'): string {
+   transform(amount: number, currencyCode?: string, rate?: number, rounding?: 'up' | 'down'): string {
+    // Default to KHR if no currency code provided
+    const currCode = currencyCode || 'KHR';
+    // Default to 1 if no rate provided
+    const exchangeRate = rate || 1;
+    
     // Step 1: Calculate total amount
-    const totalAmount = amount * rate;
+    const totalAmount = amount * exchangeRate;
     let finalAmount = totalAmount;
     
     // Step 2: Apply rounding if specified
@@ -24,7 +30,14 @@ export class CurrencyPipe implements PipeTransform {
       finalAmount = totalAmount;
     }
     
-    // Step 3: Format with KHR symbol and commas
-    return '៛' + finalAmount.toLocaleString();
+    // Step 3: Format with appropriate currency symbol and commas
+    switch (currCode.toUpperCase()) {
+      case 'USD':
+        return '$' + finalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      case 'KHR':
+        return '៛' + finalAmount.toLocaleString();
+      default:
+        return finalAmount.toLocaleString() + ' ' + currCode;
+    }
   }
 }

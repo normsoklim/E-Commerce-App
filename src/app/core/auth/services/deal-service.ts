@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../envirements/envirement'; // fix typo
+import { environment } from '../../../environments/environment';
 import { Deal } from '../models/deal';
 
 // ✅ Use singular or plural consistently
